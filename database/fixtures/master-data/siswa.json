@@ -1,0 +1,1024 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "nisn": "0091234501",
+            "nis": "2026001",
+            "nama_lengkap": "Muhammad Rizki",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Semarang",
+            "tanggal_lahir": "2009-01-01",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260000",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 500,
+            "orang_tua": {
+                "id": 500,
+                "nama_ayah": "Slamet Riyadi",
+                "nama_ibu": "Sri Wahyuni",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230000000"
+            }
+        },
+        {
+            "id": 2,
+            "nisn": "0091234502",
+            "nis": "2026002",
+            "nama_lengkap": "Ahmad Zaki Mubarak",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Kendal",
+            "tanggal_lahir": "2010-02-08",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260037",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 501,
+            "orang_tua": {
+                "id": 501,
+                "nama_ayah": "Bambang Sutrisno",
+                "nama_ibu": "Lilis Suryani",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230001117"
+            }
+        },
+        {
+            "id": 3,
+            "nisn": "0091234503",
+            "nis": "2026003",
+            "nama_lengkap": "Fikri Haikal",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Demak",
+            "tanggal_lahir": "2011-03-15",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260074",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 502,
+            "orang_tua": {
+                "id": 502,
+                "nama_ayah": "Agus Salim",
+                "nama_ibu": "Mega Puspita",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230002234"
+            }
+        },
+        {
+            "id": 4,
+            "nisn": "0091234504",
+            "nis": "2026004",
+            "nama_lengkap": "Naufal Abdillah",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Salatiga",
+            "tanggal_lahir": "2009-04-22",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 503,
+            "orang_tua": {
+                "id": 503,
+                "nama_ayah": "Joko Prasetyo",
+                "nama_ibu": "Nur Aisyah",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230003351"
+            }
+        },
+        {
+            "id": 5,
+            "nisn": "0091234505",
+            "nis": "2026005",
+            "nama_lengkap": "Rafi Ardiansyah",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Ungaran",
+            "tanggal_lahir": "2010-05-02",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260148",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 504,
+            "orang_tua": {
+                "id": 504,
+                "nama_ayah": "Hendra Gunawan",
+                "nama_ibu": "Ratna Sari",
+                "nama_wali": "Hj. Maryam",
+                "hubungan_wali": "Nenek",
+                "telepon": "081230004468"
+            }
+        },
+        {
+            "id": 6,
+            "nisn": "0091234506",
+            "nis": "2026006",
+            "nama_lengkap": "Daffa Pratama",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Kudus",
+            "tanggal_lahir": "2011-06-09",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260185",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 505,
+            "orang_tua": {
+                "id": 505,
+                "nama_ayah": "Rudi Hartono",
+                "nama_ibu": "Siti Rahmawati",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230005585"
+            }
+        },
+        {
+            "id": 7,
+            "nisn": "0091234507",
+            "nis": "2026007",
+            "nama_lengkap": "Hafidz Ramadhan",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Pati",
+            "tanggal_lahir": "2009-07-16",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260222",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 506,
+            "orang_tua": {
+                "id": 506,
+                "nama_ayah": "Dedi Kurniawan",
+                "nama_ibu": "Endang Lestari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230006702"
+            }
+        },
+        {
+            "id": 8,
+            "nisn": "0091234508",
+            "nis": "2026008",
+            "nama_lengkap": "Ilham Maulana",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Batang",
+            "tanggal_lahir": "2010-08-23",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 507,
+            "orang_tua": {
+                "id": 507,
+                "nama_ayah": "Wahyu Nugroho",
+                "nama_ibu": "Wulan Dari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230007819"
+            }
+        },
+        {
+            "id": 9,
+            "nisn": "0091234509",
+            "nis": "2026009",
+            "nama_lengkap": "Yusuf Alfarizi",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Pekalongan",
+            "tanggal_lahir": "2011-09-03",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260296",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 508,
+            "orang_tua": {
+                "id": 508,
+                "nama_ayah": "Teguh Santoso",
+                "nama_ibu": "Rina Marlina",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230008936"
+            }
+        },
+        {
+            "id": 10,
+            "nisn": "0091234510",
+            "nis": "2026010",
+            "nama_lengkap": "Bagas Saputra",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Magelang",
+            "tanggal_lahir": "2009-10-10",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260333",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 509,
+            "orang_tua": {
+                "id": 509,
+                "nama_ayah": "Yusuf Maulana",
+                "nama_ibu": "Fitri Handayani",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230010053"
+            }
+        },
+        {
+            "id": 11,
+            "nisn": "0091234511",
+            "nis": "2026011",
+            "nama_lengkap": "Farhan Hidayat",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Semarang",
+            "tanggal_lahir": "2010-11-17",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260370",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 510,
+            "orang_tua": {
+                "id": 510,
+                "nama_ayah": "Ilham Saputra",
+                "nama_ibu": "Dewi Kartika",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230011170"
+            }
+        },
+        {
+            "id": 12,
+            "nisn": "0091234512",
+            "nis": "2026012",
+            "nama_lengkap": "Arkan Nugraha",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Kendal",
+            "tanggal_lahir": "2011-12-24",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 511,
+            "orang_tua": {
+                "id": 511,
+                "nama_ayah": "Arif Rahman",
+                "nama_ibu": "Yuni Astuti",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230012287"
+            }
+        },
+        {
+            "id": 13,
+            "nisn": "0091234513",
+            "nis": "2026013",
+            "nama_lengkap": "Rizky Firmansyah",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Demak",
+            "tanggal_lahir": "2009-01-04",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260444",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 512,
+            "orang_tua": {
+                "id": 512,
+                "nama_ayah": "Slamet Riyadi",
+                "nama_ibu": "Sri Wahyuni",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230013404"
+            }
+        },
+        {
+            "id": 14,
+            "nisn": "0091234514",
+            "nis": "2026014",
+            "nama_lengkap": "Dimas Prasetyo",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Salatiga",
+            "tanggal_lahir": "2010-02-11",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260481",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 513,
+            "orang_tua": {
+                "id": 513,
+                "nama_ayah": "Bambang Sutrisno",
+                "nama_ibu": "Lilis Suryani",
+                "nama_wali": "Hj. Maryam",
+                "hubungan_wali": "Nenek",
+                "telepon": "081230014521"
+            }
+        },
+        {
+            "id": 15,
+            "nisn": "0091234515",
+            "nis": "2026015",
+            "nama_lengkap": "Akbar Wijaya",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Ungaran",
+            "tanggal_lahir": "2011-03-18",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260518",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 514,
+            "orang_tua": {
+                "id": 514,
+                "nama_ayah": "Agus Salim",
+                "nama_ibu": "Mega Puspita",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230015638"
+            }
+        },
+        {
+            "id": 16,
+            "nisn": "0091234516",
+            "nis": "2026016",
+            "nama_lengkap": "Galih Permana",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Kudus",
+            "tanggal_lahir": "2009-04-25",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2024,
+            "status": "lulus",
+            "foto_url": null,
+            "orang_tua_id": 515,
+            "orang_tua": {
+                "id": 515,
+                "nama_ayah": "Joko Prasetyo",
+                "nama_ibu": "Nur Aisyah",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230016755"
+            }
+        },
+        {
+            "id": 17,
+            "nisn": "0091234517",
+            "nis": "2026017",
+            "nama_lengkap": "Aisyah Putri",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Pati",
+            "tanggal_lahir": "2009-05-05",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260592",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 516,
+            "orang_tua": {
+                "id": 516,
+                "nama_ayah": "Hendra Gunawan",
+                "nama_ibu": "Ratna Sari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230017872"
+            }
+        },
+        {
+            "id": 18,
+            "nisn": "0091234518",
+            "nis": "2026018",
+            "nama_lengkap": "Nabila Zahra",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Batang",
+            "tanggal_lahir": "2010-06-12",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260629",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 517,
+            "orang_tua": {
+                "id": 517,
+                "nama_ayah": "Rudi Hartono",
+                "nama_ibu": "Siti Rahmawati",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230018989"
+            }
+        },
+        {
+            "id": 19,
+            "nisn": "0091234519",
+            "nis": "2026019",
+            "nama_lengkap": "Khansa Azzahra",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Pekalongan",
+            "tanggal_lahir": "2011-07-19",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260666",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 518,
+            "orang_tua": {
+                "id": 518,
+                "nama_ayah": "Dedi Kurniawan",
+                "nama_ibu": "Endang Lestari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230020106"
+            }
+        },
+        {
+            "id": 20,
+            "nisn": "0091234520",
+            "nis": "2026020",
+            "nama_lengkap": "Salsabila Rahma",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Magelang",
+            "tanggal_lahir": "2009-08-26",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 519,
+            "orang_tua": {
+                "id": 519,
+                "nama_ayah": "Wahyu Nugroho",
+                "nama_ibu": "Wulan Dari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230021223"
+            }
+        },
+        {
+            "id": 21,
+            "nisn": "0091234521",
+            "nis": "2026021",
+            "nama_lengkap": "Fatimah Azzahra",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Semarang",
+            "tanggal_lahir": "2010-09-06",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260740",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 520,
+            "orang_tua": {
+                "id": 520,
+                "nama_ayah": "Teguh Santoso",
+                "nama_ibu": "Rina Marlina",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230022340"
+            }
+        },
+        {
+            "id": 22,
+            "nisn": "0091234522",
+            "nis": "2026022",
+            "nama_lengkap": "Zahra Amalia",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Kendal",
+            "tanggal_lahir": "2011-10-13",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260777",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 521,
+            "orang_tua": {
+                "id": 521,
+                "nama_ayah": "Yusuf Maulana",
+                "nama_ibu": "Fitri Handayani",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230023457"
+            }
+        },
+        {
+            "id": 23,
+            "nisn": "0091234523",
+            "nis": "2026023",
+            "nama_lengkap": "Hana Syafira",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Demak",
+            "tanggal_lahir": "2009-11-20",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260814",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 522,
+            "orang_tua": {
+                "id": 522,
+                "nama_ayah": "Ilham Saputra",
+                "nama_ibu": "Dewi Kartika",
+                "nama_wali": "Hj. Maryam",
+                "hubungan_wali": "Nenek",
+                "telepon": "081230024574"
+            }
+        },
+        {
+            "id": 24,
+            "nisn": "0091234524",
+            "nis": "2026024",
+            "nama_lengkap": "Alya Nur Rahma",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Salatiga",
+            "tanggal_lahir": "2010-12-27",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 523,
+            "orang_tua": {
+                "id": 523,
+                "nama_ayah": "Arif Rahman",
+                "nama_ibu": "Yuni Astuti",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230025691"
+            }
+        },
+        {
+            "id": 25,
+            "nisn": "0091234525",
+            "nis": "2026025",
+            "nama_lengkap": "Nadia Safitri",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Ungaran",
+            "tanggal_lahir": "2011-01-07",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260888",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 524,
+            "orang_tua": {
+                "id": 524,
+                "nama_ayah": "Slamet Riyadi",
+                "nama_ibu": "Sri Wahyuni",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230026808"
+            }
+        },
+        {
+            "id": 26,
+            "nisn": "0091234526",
+            "nis": "2026026",
+            "nama_lengkap": "Keisha Ramadhani",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Kudus",
+            "tanggal_lahir": "2009-02-14",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260925",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 525,
+            "orang_tua": {
+                "id": 525,
+                "nama_ayah": "Bambang Sutrisno",
+                "nama_ibu": "Lilis Suryani",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230027925"
+            }
+        },
+        {
+            "id": 27,
+            "nisn": "0091234527",
+            "nis": "2026027",
+            "nama_lengkap": "Annisa Fitri",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Pati",
+            "tanggal_lahir": "2010-03-21",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720260962",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 526,
+            "orang_tua": {
+                "id": 526,
+                "nama_ayah": "Agus Salim",
+                "nama_ibu": "Mega Puspita",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230029042"
+            }
+        },
+        {
+            "id": 28,
+            "nisn": "0091234528",
+            "nis": "2026028",
+            "nama_lengkap": "Laila Maharani",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Batang",
+            "tanggal_lahir": "2011-04-01",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 527,
+            "orang_tua": {
+                "id": 527,
+                "nama_ayah": "Joko Prasetyo",
+                "nama_ibu": "Nur Aisyah",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230030159"
+            }
+        },
+        {
+            "id": 29,
+            "nisn": "0091234529",
+            "nis": "2026029",
+            "nama_lengkap": "Syifa Aulia",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Pekalongan",
+            "tanggal_lahir": "2009-05-08",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720261036",
+            "angkatan": 2024,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 528,
+            "orang_tua": {
+                "id": 528,
+                "nama_ayah": "Hendra Gunawan",
+                "nama_ibu": "Ratna Sari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230031276"
+            }
+        },
+        {
+            "id": 30,
+            "nisn": "0091234530",
+            "nis": "2026030",
+            "nama_lengkap": "Dinda Kirana",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Magelang",
+            "tanggal_lahir": "2010-06-15",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720261073",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 529,
+            "orang_tua": {
+                "id": 529,
+                "nama_ayah": "Rudi Hartono",
+                "nama_ibu": "Siti Rahmawati",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230032393"
+            }
+        },
+        {
+            "id": 31,
+            "nisn": "0091234531",
+            "nis": "2026031",
+            "nama_lengkap": "Rania Putri",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Semarang",
+            "tanggal_lahir": "2011-07-22",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": "085720261110",
+            "angkatan": 2026,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 530,
+            "orang_tua": {
+                "id": 530,
+                "nama_ayah": "Dedi Kurniawan",
+                "nama_ibu": "Endang Lestari",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230033510"
+            }
+        },
+        {
+            "id": 32,
+            "nisn": "0091234532",
+            "nis": "2026032",
+            "nama_lengkap": "Maryam Hasanah",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Kendal",
+            "tanggal_lahir": "2009-08-02",
+            "agama": "Islam",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "no_hp": null,
+            "angkatan": 2024,
+            "status": "mutasi",
+            "foto_url": null,
+            "orang_tua_id": 531,
+            "orang_tua": {
+                "id": 531,
+                "nama_ayah": "Wahyu Nugroho",
+                "nama_ibu": "Wulan Dari",
+                "nama_wali": "Hj. Maryam",
+                "hubungan_wali": "Nenek",
+                "telepon": "081230034627"
+            }
+        },
+        {
+            "id": 50,
+            "nisn": "0081234550",
+            "nis": "2025050",
+            "nama_lengkap": "Kevin Alamsyah",
+            "jenis_kelamin": "L",
+            "tempat_lahir": "Demak",
+            "tanggal_lahir": "2010-09-09",
+            "agama": "Islam",
+            "unit_id": 5,
+            "unit": {
+                "id": 5,
+                "kode_unit": "SMA",
+                "nama_unit": "SMA Putra Harapan",
+                "jenjang": "SMA"
+            },
+            "no_hp": "085720261184",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 532,
+            "orang_tua": {
+                "id": 532,
+                "nama_ayah": "Teguh Santoso",
+                "nama_ibu": "Rina Marlina",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230035744"
+            }
+        },
+        {
+            "id": 51,
+            "nisn": "0081234551",
+            "nis": "2025051",
+            "nama_lengkap": "Putri Ayu Lestari",
+            "jenis_kelamin": "P",
+            "tempat_lahir": "Salatiga",
+            "tanggal_lahir": "2010-10-16",
+            "agama": "Islam",
+            "unit_id": 5,
+            "unit": {
+                "id": 5,
+                "kode_unit": "SMA",
+                "nama_unit": "SMA Putra Harapan",
+                "jenjang": "SMA"
+            },
+            "no_hp": "085720261221",
+            "angkatan": 2025,
+            "status": "aktif",
+            "foto_url": null,
+            "orang_tua_id": 533,
+            "orang_tua": {
+                "id": 533,
+                "nama_ayah": "Yusuf Maulana",
+                "nama_ibu": "Fitri Handayani",
+                "nama_wali": null,
+                "hubungan_wali": null,
+                "telepon": "081230036861"
+            }
+        }
+    ]
+}

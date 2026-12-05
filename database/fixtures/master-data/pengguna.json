@@ -1,0 +1,1277 @@
+{
+    "data": [
+        {
+            "id": 1,
+            "name": "Administrator Yayasan",
+            "username": null,
+            "email": "admin@yayasan.ac.id",
+            "role": "superadmin",
+            "unit_id": null,
+            "unit": null,
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 2,
+            "name": "Operator SMA",
+            "username": "operator_sma",
+            "email": "operator.sma@putraharapan.sch.id",
+            "role": "operator",
+            "unit_id": 5,
+            "unit": {
+                "id": 5,
+                "kode_unit": "SMA",
+                "nama_unit": "SMA Putra Harapan",
+                "jenjang": "SMA"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 10,
+            "name": "Ustadz Ahmad Fauzi, Lc.",
+            "username": "198703152015041001",
+            "email": "ahmad.fauzi@putraharapan.sch.id",
+            "role": "guru",
+            "roles": [
+                "guru"
+            ],
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": 1,
+            "karyawan": {
+                "id": 1,
+                "nip": "198703152015041001",
+                "nuptk": null,
+                "nama": "Ustadz Ahmad Fauzi, Lc.",
+                "jenis_kelamin": "L",
+                "role": "guru",
+                "roles": [
+                    "guru"
+                ],
+                "telepon": "081227450011",
+                "is_aktif": true
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 11,
+            "name": "Ustadzah Siti Aminah, S.Pd.I.",
+            "username": "199002202016042002",
+            "email": "siti.aminah@putraharapan.sch.id",
+            "role": "guru",
+            "roles": [
+                "guru"
+            ],
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": 2,
+            "karyawan": {
+                "id": 2,
+                "nip": "199002202016042002",
+                "nuptk": null,
+                "nama": "Ustadzah Siti Aminah, S.Pd.I.",
+                "jenis_kelamin": "P",
+                "role": "guru",
+                "roles": [
+                    "guru"
+                ],
+                "telepon": "081227450012",
+                "is_aktif": true
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 12,
+            "name": "Ustadz Hasan Basri, M.Pd.I.",
+            "username": "3456789012345678",
+            "email": "hasan.basri@putraharapan.sch.id",
+            "role": "staf",
+            "roles": [
+                "staf",
+                "pustakawan"
+            ],
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": 3,
+            "karyawan": {
+                "id": 3,
+                "nip": null,
+                "nuptk": "3456789012345678",
+                "nama": "Ustadz Hasan Basri, M.Pd.I.",
+                "jenis_kelamin": "L",
+                "role": "staf",
+                "roles": [
+                    "staf",
+                    "pustakawan"
+                ],
+                "telepon": "081227450013",
+                "is_aktif": true
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 13,
+            "name": "Budi Santoso, S.Pd.",
+            "username": "198505102010011003",
+            "email": "budi.santoso@putraharapan.sch.id",
+            "role": "guru",
+            "roles": [
+                "guru",
+                "kepala_sekolah"
+            ],
+            "unit_id": 5,
+            "unit": {
+                "id": 5,
+                "kode_unit": "SMA",
+                "nama_unit": "SMA Putra Harapan",
+                "jenjang": "SMA"
+            },
+            "is_aktif": true,
+            "karyawan_id": 4,
+            "karyawan": {
+                "id": 4,
+                "nip": "198505102010011003",
+                "nuptk": null,
+                "nama": "Budi Santoso, S.Pd.",
+                "jenis_kelamin": "L",
+                "role": "guru",
+                "roles": [
+                    "guru",
+                    "kepala_sekolah"
+                ],
+                "telepon": "081227450014",
+                "is_aktif": true
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 14,
+            "name": "Rahmat Hidayat",
+            "username": "4567890123456789",
+            "email": "rahmat.hidayat@putraharapan.sch.id",
+            "role": "staf",
+            "roles": [
+                "staf",
+                "guru"
+            ],
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": 5,
+            "karyawan": {
+                "id": 5,
+                "nip": null,
+                "nuptk": "4567890123456789",
+                "nama": "Rahmat Hidayat",
+                "jenis_kelamin": "L",
+                "role": "staf",
+                "roles": [
+                    "staf",
+                    "guru"
+                ],
+                "telepon": "081227450015",
+                "is_aktif": true
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 15,
+            "name": "Dewi Lestari, S.E.",
+            "username": "199108082019032001",
+            "email": "dewi.lestari@putraharapan.sch.id",
+            "role": "keuangan",
+            "roles": [
+                "keuangan"
+            ],
+            "unit_id": 3,
+            "unit": {
+                "id": 3,
+                "kode_unit": "SD",
+                "nama_unit": "SD Putra Harapan",
+                "jenjang": "SD"
+            },
+            "is_aktif": false,
+            "karyawan_id": 6,
+            "karyawan": {
+                "id": 6,
+                "nip": "199108082019032001",
+                "nuptk": null,
+                "nama": "Dewi Lestari, S.E.",
+                "jenis_kelamin": "P",
+                "role": "keuangan",
+                "roles": [
+                    "keuangan"
+                ],
+                "telepon": "081227450016",
+                "is_aktif": false
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 16,
+            "name": "Nur Hidayah, S.Pd.",
+            "username": "199204122018012004",
+            "email": "nur.hidayah@putraharapan.sch.id",
+            "role": "guru",
+            "roles": [
+                "guru"
+            ],
+            "unit_id": 4,
+            "unit": {
+                "id": 4,
+                "kode_unit": "SMP",
+                "nama_unit": "SMP Putra Harapan",
+                "jenjang": "SMP"
+            },
+            "is_aktif": true,
+            "karyawan_id": 7,
+            "karyawan": {
+                "id": 7,
+                "nip": "199204122018012004",
+                "nuptk": null,
+                "nama": "Nur Hidayah, S.Pd.",
+                "jenis_kelamin": "P",
+                "role": "guru",
+                "roles": [
+                    "guru"
+                ],
+                "telepon": "081227450017",
+                "is_aktif": true
+            },
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 100,
+            "name": "Muhammad Rizki",
+            "username": "0091234501",
+            "email": "0091234501@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 1,
+            "siswa": {
+                "id": 1,
+                "nisn": "0091234501",
+                "nis": "2026001",
+                "nama_lengkap": "Muhammad Rizki",
+                "jenis_kelamin": "L",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 101,
+            "name": "Ahmad Zaki Mubarak",
+            "username": "0091234502",
+            "email": "0091234502@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 2,
+            "siswa": {
+                "id": 2,
+                "nisn": "0091234502",
+                "nis": "2026002",
+                "nama_lengkap": "Ahmad Zaki Mubarak",
+                "jenis_kelamin": "L",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 102,
+            "name": "Fikri Haikal",
+            "username": "0091234503",
+            "email": "0091234503@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 3,
+            "siswa": {
+                "id": 3,
+                "nisn": "0091234503",
+                "nis": "2026003",
+                "nama_lengkap": "Fikri Haikal",
+                "jenis_kelamin": "L",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 103,
+            "name": "Naufal Abdillah",
+            "username": "0091234504",
+            "email": "0091234504@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 4,
+            "siswa": {
+                "id": 4,
+                "nisn": "0091234504",
+                "nis": "2026004",
+                "nama_lengkap": "Naufal Abdillah",
+                "jenis_kelamin": "L",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 104,
+            "name": "Rafi Ardiansyah",
+            "username": "0091234505",
+            "email": "0091234505@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 5,
+            "siswa": {
+                "id": 5,
+                "nisn": "0091234505",
+                "nis": "2026005",
+                "nama_lengkap": "Rafi Ardiansyah",
+                "jenis_kelamin": "L",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 105,
+            "name": "Daffa Pratama",
+            "username": "0091234506",
+            "email": "0091234506@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 6,
+            "siswa": {
+                "id": 6,
+                "nisn": "0091234506",
+                "nis": "2026006",
+                "nama_lengkap": "Daffa Pratama",
+                "jenis_kelamin": "L",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 106,
+            "name": "Hafidz Ramadhan",
+            "username": "0091234507",
+            "email": "0091234507@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 7,
+            "siswa": {
+                "id": 7,
+                "nisn": "0091234507",
+                "nis": "2026007",
+                "nama_lengkap": "Hafidz Ramadhan",
+                "jenis_kelamin": "L",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 107,
+            "name": "Ilham Maulana",
+            "username": "0091234508",
+            "email": "0091234508@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 8,
+            "siswa": {
+                "id": 8,
+                "nisn": "0091234508",
+                "nis": "2026008",
+                "nama_lengkap": "Ilham Maulana",
+                "jenis_kelamin": "L",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 108,
+            "name": "Yusuf Alfarizi",
+            "username": "0091234509",
+            "email": "0091234509@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 9,
+            "siswa": {
+                "id": 9,
+                "nisn": "0091234509",
+                "nis": "2026009",
+                "nama_lengkap": "Yusuf Alfarizi",
+                "jenis_kelamin": "L",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 109,
+            "name": "Bagas Saputra",
+            "username": "0091234510",
+            "email": "0091234510@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 10,
+            "siswa": {
+                "id": 10,
+                "nisn": "0091234510",
+                "nis": "2026010",
+                "nama_lengkap": "Bagas Saputra",
+                "jenis_kelamin": "L",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 110,
+            "name": "Farhan Hidayat",
+            "username": "0091234511",
+            "email": "0091234511@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 11,
+            "siswa": {
+                "id": 11,
+                "nisn": "0091234511",
+                "nis": "2026011",
+                "nama_lengkap": "Farhan Hidayat",
+                "jenis_kelamin": "L",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 111,
+            "name": "Arkan Nugraha",
+            "username": "0091234512",
+            "email": "0091234512@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 12,
+            "siswa": {
+                "id": 12,
+                "nisn": "0091234512",
+                "nis": "2026012",
+                "nama_lengkap": "Arkan Nugraha",
+                "jenis_kelamin": "L",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 112,
+            "name": "Rizky Firmansyah",
+            "username": "0091234513",
+            "email": "0091234513@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 13,
+            "siswa": {
+                "id": 13,
+                "nisn": "0091234513",
+                "nis": "2026013",
+                "nama_lengkap": "Rizky Firmansyah",
+                "jenis_kelamin": "L",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 113,
+            "name": "Dimas Prasetyo",
+            "username": "0091234514",
+            "email": "0091234514@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 14,
+            "siswa": {
+                "id": 14,
+                "nisn": "0091234514",
+                "nis": "2026014",
+                "nama_lengkap": "Dimas Prasetyo",
+                "jenis_kelamin": "L",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 114,
+            "name": "Akbar Wijaya",
+            "username": "0091234515",
+            "email": "0091234515@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 15,
+            "siswa": {
+                "id": 15,
+                "nisn": "0091234515",
+                "nis": "2026015",
+                "nama_lengkap": "Akbar Wijaya",
+                "jenis_kelamin": "L",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 115,
+            "name": "Galih Permana",
+            "username": "0091234516",
+            "email": "0091234516@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": false,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 16,
+            "siswa": {
+                "id": 16,
+                "nisn": "0091234516",
+                "nis": "2026016",
+                "nama_lengkap": "Galih Permana",
+                "jenis_kelamin": "L",
+                "angkatan": 2024,
+                "status": "lulus"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 116,
+            "name": "Aisyah Putri",
+            "username": "0091234517",
+            "email": "0091234517@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 17,
+            "siswa": {
+                "id": 17,
+                "nisn": "0091234517",
+                "nis": "2026017",
+                "nama_lengkap": "Aisyah Putri",
+                "jenis_kelamin": "P",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 117,
+            "name": "Nabila Zahra",
+            "username": "0091234518",
+            "email": "0091234518@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 18,
+            "siswa": {
+                "id": 18,
+                "nisn": "0091234518",
+                "nis": "2026018",
+                "nama_lengkap": "Nabila Zahra",
+                "jenis_kelamin": "P",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 118,
+            "name": "Khansa Azzahra",
+            "username": "0091234519",
+            "email": "0091234519@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 19,
+            "siswa": {
+                "id": 19,
+                "nisn": "0091234519",
+                "nis": "2026019",
+                "nama_lengkap": "Khansa Azzahra",
+                "jenis_kelamin": "P",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 119,
+            "name": "Salsabila Rahma",
+            "username": "0091234520",
+            "email": "0091234520@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 20,
+            "siswa": {
+                "id": 20,
+                "nisn": "0091234520",
+                "nis": "2026020",
+                "nama_lengkap": "Salsabila Rahma",
+                "jenis_kelamin": "P",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 120,
+            "name": "Fatimah Azzahra",
+            "username": "0091234521",
+            "email": "0091234521@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 21,
+            "siswa": {
+                "id": 21,
+                "nisn": "0091234521",
+                "nis": "2026021",
+                "nama_lengkap": "Fatimah Azzahra",
+                "jenis_kelamin": "P",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 121,
+            "name": "Zahra Amalia",
+            "username": "0091234522",
+            "email": "0091234522@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 22,
+            "siswa": {
+                "id": 22,
+                "nisn": "0091234522",
+                "nis": "2026022",
+                "nama_lengkap": "Zahra Amalia",
+                "jenis_kelamin": "P",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 122,
+            "name": "Hana Syafira",
+            "username": "0091234523",
+            "email": "0091234523@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 23,
+            "siswa": {
+                "id": 23,
+                "nisn": "0091234523",
+                "nis": "2026023",
+                "nama_lengkap": "Hana Syafira",
+                "jenis_kelamin": "P",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 123,
+            "name": "Alya Nur Rahma",
+            "username": "0091234524",
+            "email": "0091234524@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 24,
+            "siswa": {
+                "id": 24,
+                "nisn": "0091234524",
+                "nis": "2026024",
+                "nama_lengkap": "Alya Nur Rahma",
+                "jenis_kelamin": "P",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 124,
+            "name": "Nadia Safitri",
+            "username": "0091234525",
+            "email": "0091234525@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 25,
+            "siswa": {
+                "id": 25,
+                "nisn": "0091234525",
+                "nis": "2026025",
+                "nama_lengkap": "Nadia Safitri",
+                "jenis_kelamin": "P",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 125,
+            "name": "Keisha Ramadhani",
+            "username": "0091234526",
+            "email": "0091234526@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 26,
+            "siswa": {
+                "id": 26,
+                "nisn": "0091234526",
+                "nis": "2026026",
+                "nama_lengkap": "Keisha Ramadhani",
+                "jenis_kelamin": "P",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 126,
+            "name": "Annisa Fitri",
+            "username": "0091234527",
+            "email": "0091234527@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 27,
+            "siswa": {
+                "id": 27,
+                "nisn": "0091234527",
+                "nis": "2026027",
+                "nama_lengkap": "Annisa Fitri",
+                "jenis_kelamin": "P",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 127,
+            "name": "Laila Maharani",
+            "username": "0091234528",
+            "email": "0091234528@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 28,
+            "siswa": {
+                "id": 28,
+                "nisn": "0091234528",
+                "nis": "2026028",
+                "nama_lengkap": "Laila Maharani",
+                "jenis_kelamin": "P",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 128,
+            "name": "Syifa Aulia",
+            "username": "0091234529",
+            "email": "0091234529@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 29,
+            "siswa": {
+                "id": 29,
+                "nisn": "0091234529",
+                "nis": "2026029",
+                "nama_lengkap": "Syifa Aulia",
+                "jenis_kelamin": "P",
+                "angkatan": 2024,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 129,
+            "name": "Dinda Kirana",
+            "username": "0091234530",
+            "email": "0091234530@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 30,
+            "siswa": {
+                "id": 30,
+                "nisn": "0091234530",
+                "nis": "2026030",
+                "nama_lengkap": "Dinda Kirana",
+                "jenis_kelamin": "P",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 130,
+            "name": "Rania Putri",
+            "username": "0091234531",
+            "email": "0091234531@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 31,
+            "siswa": {
+                "id": 31,
+                "nisn": "0091234531",
+                "nis": "2026031",
+                "nama_lengkap": "Rania Putri",
+                "jenis_kelamin": "P",
+                "angkatan": 2026,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 131,
+            "name": "Maryam Hasanah",
+            "username": "0091234532",
+            "email": "0091234532@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": false,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 32,
+            "siswa": {
+                "id": 32,
+                "nisn": "0091234532",
+                "nis": "2026032",
+                "nama_lengkap": "Maryam Hasanah",
+                "jenis_kelamin": "P",
+                "angkatan": 2024,
+                "status": "mutasi"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 140,
+            "name": "Reza Mahendra",
+            "username": "0091234540",
+            "email": "0091234540@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 6,
+            "unit": {
+                "id": 6,
+                "kode_unit": "BOARDING",
+                "nama_unit": "Boarding School Putra Harapan",
+                "jenjang": "BOARDING"
+            },
+            "is_aktif": false,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 40,
+            "siswa": null,
+            "orang_tua_id": null
+        },
+        {
+            "id": 150,
+            "name": "Kevin Alamsyah",
+            "username": "0081234550",
+            "email": "0081234550@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 5,
+            "unit": {
+                "id": 5,
+                "kode_unit": "SMA",
+                "nama_unit": "SMA Putra Harapan",
+                "jenjang": "SMA"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 50,
+            "siswa": {
+                "id": 50,
+                "nisn": "0081234550",
+                "nis": "2025050",
+                "nama_lengkap": "Kevin Alamsyah",
+                "jenis_kelamin": "L",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 151,
+            "name": "Putri Ayu Lestari",
+            "username": "0081234551",
+            "email": "0081234551@siswa.putraharapan.my.id",
+            "role": "siswa",
+            "unit_id": 5,
+            "unit": {
+                "id": 5,
+                "kode_unit": "SMA",
+                "nama_unit": "SMA Putra Harapan",
+                "jenjang": "SMA"
+            },
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": 51,
+            "siswa": {
+                "id": 51,
+                "nisn": "0081234551",
+                "nis": "2025051",
+                "nama_lengkap": "Putri Ayu Lestari",
+                "jenis_kelamin": "P",
+                "angkatan": 2025,
+                "status": "aktif"
+            },
+            "orang_tua_id": null
+        },
+        {
+            "id": 160,
+            "name": "Slamet Riyadi",
+            "username": "ortu_1",
+            "email": "ortu_1@putraharapan.my.id",
+            "role": "orang_tua",
+            "unit_id": null,
+            "unit": null,
+            "is_aktif": true,
+            "karyawan_id": null,
+            "karyawan": null,
+            "siswa_id": null,
+            "siswa": null,
+            "orang_tua_id": 1
+        }
+    ]
+}

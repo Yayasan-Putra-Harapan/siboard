@@ -52,7 +52,7 @@ class PenggunaRequest extends FormRequest
         return [
             'role.in' => $siswaMaster
                 ? 'Akun siswa dari Master Data hanya bisa berperan siswa.'
-                : 'Pegawai dari Master Data tidak bisa berperan siswa.',
+                : 'Peran guru, karyawan, dan musyrif mengikuti Master Data. Di SiBoard pegawai hanya bisa dijadikan pengelola atau admin.',
             'role.not_in' => 'Akun siswa berasal dari Master Data. Tambahkan siswa di Master Data, lalu jalankan sinkronisasi.',
         ];
     }

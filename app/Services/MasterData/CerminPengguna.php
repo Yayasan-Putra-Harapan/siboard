@@ -120,6 +120,7 @@ final class CerminPengguna
     private function perbarui(User $user, PenggunaMaster $p, StatusMaster $status, bool $ditautkan, RingkasanSinkron $catat): ?User
     {
         $aktifSebelumnya = $user->is_active;
+        $musyrifSebelumnya = $user->role === Role::Musyrif;
 
         $user->forceFill($this->pemetaan->atribut($p) + [
             'status_master' => $status,
@@ -135,8 +136,13 @@ final class CerminPengguna
         $berubah = $user->isDirty();
         $user->synced_at = now();
 
-        $tersimpan = $this->simpanAman($user, $p, $catat, function () use ($user, $aktifSebelumnya, $status, $catat) {
+        $tersimpan = $this->simpanAman($user, $p, $catat, function () use ($user, $aktifSebelumnya, $musyrifSebelumnya, $status, $catat) {
             $user->save();
+
+            // Peran musyrif dicabut di Master Data: penugasan gedung binaannya ikut dilepas.
+            if ($musyrifSebelumnya && $user->role !== Role::Musyrif && $user->gedungBinaan()->detach() > 0) {
+                $catat->tambah('penugasan_musyrif_dilepas');
+            }
 
             if ($aktifSebelumnya && ! $user->is_active) {
                 $this->akhiriAkses($user, $status, $catat);
@@ -160,22 +166,17 @@ final class CerminPengguna
     }
 
     /**
-     * Peran SiBoard harus cocok dengan identitas di Master Data:
-     *  - siswa selalu berperan siswa, pegawai tidak boleh berperan siswa;
-     *  - pegawai berperan guru/karyawan mengikuti Master Data (guru ↔ karyawan bisa berubah di sana).
-     *    Peran khusus SiBoard (admin, pengelola, musyrif) tidak disentuh.
+     * Peran SiBoard harus cocok dengan Master Data:
+     *  - siswa selalu berperan siswa;
+     *  - pegawai berperan guru/karyawan/musyrif selalu mengikuti peran di Master Data (semua data
+     *    peran terpusat di sana, termasuk musyrif sejak 2026-12-05);
+     *  - pengelola & admin adalah hak akses khusus SiBoard yang diberikan admin: tidak ditimpa.
      * Kategori presensi selalu mengikuti peran (hanya siswa yang presensi di SiBoard).
      */
     private function jagaPeran(User $user, PenggunaMaster $p): void
     {
-        if ($p->jenis() === 'siswa') {
-            $user->role = Role::Siswa;
-        } elseif ($p->jenis() === 'karyawan') {
-            $bawaan = $this->pemetaan->peranBawaan($p);
-
-            if ($user->role === Role::Siswa || (PemetaanPengguna::peranTurunanMaster($user->role) && $user->role !== $bawaan)) {
-                $user->role = $bawaan;
-            }
+        if ($p->jenis() === 'siswa' || PemetaanPengguna::peranTurunanMaster($user->role)) {
+            $user->role = $this->pemetaan->peranBawaan($p);
         }
 
         // Kategori presensi selalu mengikuti peran: hanya siswa yang presensi di SiBoard.

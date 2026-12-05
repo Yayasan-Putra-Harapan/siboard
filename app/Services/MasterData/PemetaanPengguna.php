@@ -45,23 +45,27 @@ final class PemetaanPengguna
     }
 
     /**
-     * Peran yang mengikuti Master Data: siswa, guru (bila salah satu peran pegawainya guru), atau
-     * karyawan (pustakawan, staf, keuangan, kepala sekolah, ...). Peran khusus SiBoard (admin,
-     * pengelola, musyrif) diberikan admin dan tidak pernah ditimpa sinkronisasi.
+     * Peran yang mengikuti Master Data: siswa; musyrif bila salah satu peran pegawainya musyrif
+     * (didahulukan karena memberi akses asrama); guru bila salah satu perannya guru; selain itu
+     * karyawan (pustakawan, staf, kepala sekolah, ...). Pengelola & admin adalah hak akses khusus
+     * SiBoard: diberikan admin dan tidak pernah ditimpa sinkronisasi.
      */
     public function peranBawaan(PenggunaMaster $p): Role
     {
+        $peran = $p->karyawan !== null ? $p->karyawan->peranDaftar : [$p->role];
+
         return match (true) {
             $p->jenis() === 'siswa' => Role::Siswa,
-            ($p->karyawan !== null ? $p->karyawan->guru() : $p->role === KaryawanMaster::PERAN_GURU) => Role::Guru,
+            in_array(KaryawanMaster::PERAN_MUSYRIF, $peran, true) => Role::Musyrif,
+            in_array(KaryawanMaster::PERAN_GURU, $peran, true) => Role::Guru,
             default => Role::Karyawan,
         };
     }
 
-    /** Peran SiBoard yang hanya turunan Master Data, jadi boleh disesuaikan sinkronisasi. */
+    /** Peran SiBoard yang selalu mengikuti Master Data (bukan pengelola/admin). */
     public static function peranTurunanMaster(Role $peran): bool
     {
-        return in_array($peran, [Role::Guru, Role::Karyawan], true);
+        return in_array($peran, [Role::Siswa, Role::Guru, Role::Karyawan, Role::Musyrif], true);
     }
 
     /**
@@ -81,6 +85,8 @@ final class PemetaanPengguna
             'name' => $p->nama,
             'email' => null,
             'no_hp' => null,
+            // Dipakai logika peran (bukan tampilan), jadi ikut disalin.
+            'peran_master' => $this->peranBawaan($p),
         ];
 
         if ($p->siswa !== null) {

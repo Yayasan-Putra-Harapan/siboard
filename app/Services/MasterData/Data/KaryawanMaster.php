@@ -13,8 +13,11 @@ final readonly class KaryawanMaster
 {
     public const PERAN_GURU = 'guru';
 
+    /** Pembina asrama (sejak 2026-12-05). Pegawai dengan peran ini otomatis menjadi musyrif di SiBoard. */
+    public const PERAN_MUSYRIF = 'musyrif';
+
     /**
-     * @param  list<string>  $peranDaftar  semua peran: guru, pustakawan, ketua_yayasan, kepala_sekolah, staf, keuangan, administrasi
+     * @param  list<string>  $peranDaftar  semua peran: guru, musyrif, pustakawan, ketua_yayasan, kepala_sekolah, staf
      */
     public function __construct(
         public int $id,
@@ -51,6 +54,12 @@ final readonly class KaryawanMaster
     public function guru(): bool
     {
         return in_array(self::PERAN_GURU, $this->peranDaftar, true);
+    }
+
+    /** Musyrif bila salah satu perannya musyrif (mis. guru yang juga membina asrama). */
+    public function musyrif(): bool
+    {
+        return in_array(self::PERAN_MUSYRIF, $this->peranDaftar, true);
     }
 
     /** NIP, lalu NUPTK. NIK tidak dipakai karena data kependudukan. */

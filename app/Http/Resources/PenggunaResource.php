@@ -46,6 +46,9 @@ class PenggunaResource extends JsonResource
                 $u->master_karyawan_id !== null => 'karyawan',
                 default => null,
             },
+            // Peran menurut Master Data (guru/karyawan/musyrif/siswa); pengelola & admin diatur SiBoard.
+            'peran_master' => $u->peran_master?->value,
+            'peran_master_label' => $u->peran_master?->label(),
             'status_master' => $u->status_master?->value,
             'status_master_label' => $u->status_master?->label(),
             'synced_at' => $this->waktu($u->synced_at),

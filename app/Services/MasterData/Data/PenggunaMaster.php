@@ -16,7 +16,7 @@ final readonly class PenggunaMaster
         public string $nama,
         public ?string $username,
         public string $email,
-        /** superadmin, operator, siswa, orang_tua, atau peran utama pegawai (guru, pustakawan, ketua_yayasan, kepala_sekolah, staf, keuangan, administrasi) */
+        /** superadmin, operator, siswa, orang_tua, atau peran utama pegawai (guru, musyrif, pustakawan, ketua_yayasan, kepala_sekolah, staf) */
         public string $role,
         public bool $aktif,
         public ?int $unitId,

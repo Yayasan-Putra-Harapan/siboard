@@ -41,7 +41,10 @@ use RuntimeException;
 class AsramaDemoSeeder extends Seeder
 {
     /** Akun fixture Master Data yang diberi peran khusus SiBoard. */
-    /** Kunci = users.id di fixture Master Data (email akun Master Data tidak disimpan di SiBoard). */
+    /**
+     * Kunci = users.id di fixture Master Data (email akun Master Data tidak disimpan di SiBoard).
+     * Musyrif sudah datang dari fixture (roles guru + musyrif); pengelola diberikan di SiBoard.
+     */
     private const PERAN_SIBOARD = [
         'pengelola' => [12, Role::Pengelola],      // Hasan Basri
         'musyrifPutra' => [10, Role::Musyrif],     // Ahmad Fauzi

@@ -32,9 +32,14 @@ class AkunMasterDataTest extends TestCase
         $guru = User::factory()->guru()->dariMaster()->create();
         $this->masukSebagai(User::factory()->admin()->create());
 
+        // Musyrif ditetapkan di Master Data; di SiBoard pegawai hanya bisa dinaikkan jadi pengelola/admin.
         $this->putJson("/api/v1/pengguna/{$guru->id}", $this->formulir($guru, ['role' => 'musyrif']))
+            ->assertJsonValidationErrors(['role' => 'mengikuti Master Data']);
+        $this->putJson("/api/v1/pengguna/{$guru->id}", $this->formulir($guru, ['role' => 'pengelola']))
             ->assertOk()
-            ->assertJsonPath('data.role', 'musyrif')
+            ->assertJsonPath('data.role', 'pengelola')
+            ->assertJsonPath('data.peran_master', 'guru')
+            ->assertJsonPath('data.peran_boleh', ['guru', 'pengelola', 'admin'])
             ->assertJsonPath('data.kategori', null)
             ->assertJsonPath('data.sumber', 'master');
 
@@ -47,8 +52,11 @@ class AkunMasterDataTest extends TestCase
         $this->putJson("/api/v1/pengguna/{$guru->id}", $this->formulir($guru, ['no_hp' => '0899']))
             ->assertJsonValidationErrors('no_hp');
 
+        // Dikembalikan ke peran Master Data.
+        $this->putJson("/api/v1/pengguna/{$guru->id}", $this->formulir($guru->refresh(), ['role' => 'guru']))->assertOk();
+
         $guru->refresh();
-        $this->assertSame(Role::Musyrif, $guru->role);
+        $this->assertSame(Role::Guru, $guru->role);
         $this->assertTrue($guru->is_active);
     }
 

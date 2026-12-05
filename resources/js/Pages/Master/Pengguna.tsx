@@ -55,6 +55,9 @@ type Pengguna = {
     sumber: SumberData;
     master_user_id: number | null;
     jenis_master: 'siswa' | 'karyawan' | null;
+    /** Peran menurut Master Data (siswa/guru/karyawan/musyrif). */
+    peran_master: string | null;
+    peran_master_label: string | null;
     status_master: string | null;
     status_master_label: string | null;
     synced_at: string | null;
@@ -156,10 +159,21 @@ function DialogPengguna({
                     <DatabaseZap className="mt-0.5 size-4 shrink-0" />
                     <div className="space-y-1">
                         <p>
-                            Identitas, status aktif, dan kata sandi akun ini
-                            dikelola <strong>Master Data</strong>. Di SiBoard
-                            Anda hanya mengatur peran. Unit, kontak, dan data
-                            lainnya
+                            Identitas, status aktif, kata sandi, dan peran
+                            {pengguna.peran_master_label && (
+                                <>
+                                    {' '}
+                                    (
+                                    <strong>
+                                        {pengguna.peran_master_label}
+                                    </strong>
+                                    )
+                                </>
+                            )}{' '}
+                            akun ini dikelola <strong>Master Data</strong>.
+                            {!siswaMaster &&
+                                ' Di SiBoard Anda hanya bisa menjadikannya pengelola atau admin, atau mengembalikannya ke peran Master Data. Musyrif ditetapkan di Master Data (menu Guru/Karyawan).'}{' '}
+                            Unit, kontak, dan data lainnya
                             {siswaMaster ? (
                                 <>
                                     {' '}

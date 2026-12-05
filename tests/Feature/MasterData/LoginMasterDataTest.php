@@ -119,13 +119,14 @@ class LoginMasterDataTest extends TestCase
 
     public function test_login_memperbarui_identitas_tanpa_mengubah_peran_siboard(): void
     {
-        $musyrif = User::factory()->musyrif()->dariMaster(700)->create(['name' => 'Nama Lama']);
+        // Pengelola adalah hak akses khusus SiBoard: tidak ditimpa Master Data.
+        User::factory()->pengelola()->dariMaster(700)->create(['name' => 'Nama Lama']);
         $this->tiruLoginMaster($this->akunPegawaiMaster(700, ['nama' => 'Ustadz Nama Baru'], ['name' => 'Ustadz Nama Baru']));
 
         $this->postJson('/api/v1/auth/login', ['login' => 'pegawai700@putraharapan.sch.id', 'password' => 'rahasia-master'])
             ->assertOk()
             ->assertJsonPath('user.name', 'Ustadz Nama Baru')
-            ->assertJsonPath('user.role', 'musyrif');
+            ->assertJsonPath('user.role', 'pengelola');
 
         $this->assertSame(1, User::query()->count());
     }

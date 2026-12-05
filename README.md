@@ -243,7 +243,7 @@ mati, kartu detail di halaman profil hanya menampilkan pesan; halaman lain tidak
 
 | Tabel | Dikelola Master Data (disalin, tidak bisa diubah di SiBoard) | Dikelola SiBoard |
 |---|---|---|
-| `users` (akun `master_user_id` terisi) | disalin: `master_*_id`, `name`, `nomor_induk` (NISN / NIP / NUPTK), `jenis_kelamin`, `is_active` + `status_master`. Tidak disimpan (NULL): `email`, `no_hp`, kata sandi | `role` (mis. guru → musyrif/pengelola), `kategori` |
+| `users` (akun `master_user_id` terisi) | disalin: `master_*_id`, `name`, `nomor_induk` (NISN / NIP / NUPTK), `jenis_kelamin`, `is_active` + `status_master`. Tidak disimpan (NULL): `email`, `no_hp`, kata sandi. Disalin juga `peran_master` (peran turunan Master Data) | `role` hanya untuk **pengelola/admin** (siswa, guru, karyawan, musyrif mengikuti Master Data), `kategori` |
 | `gedung` (`master_bangunan_id` terisi) | disalin: `kode`, `nama` (unit hanya dipakai menentukan cakupan), dan `poligon` bila bangunannya punya `area` di Master Data (`area_dari_master = true`) | `jenis`, `peruntukan`, musyrif, kamar, `is_active`; `poligon` selama area di Master Data masih kosong |
 | kamar, penghuni, izin, pelanggaran, kunjungan, kesehatan, pengumuman | – | semuanya |
 
@@ -257,8 +257,8 @@ Akun lokal tidak boleh berperan siswa; siswa wajib berasal dari Master Data.
 |---|---|
 | Siswa unit `MDM_UNIT_SISWA` (bawaan `BOARDING`), pegawai unit `MDM_UNIT_KARYAWAN` (bawaan `BOARDING`: musyrif, pengelola, staf asrama) | disalin; peran awal siswa / guru / karyawan. Hanya siswa yang berkategori presensi |
 | Pegawai unit lain (mis. guru SMA) | tidak disalin; yang sudah tersalin menjadi `di_luar_cakupan` (nonaktif) |
-| Pegawai dengan beberapa peran (`karyawan.roles`, sejak guru & karyawan dipisah di Master Data) | **guru** bila salah satu perannya `guru` (mis. staf yang juga mengajar), selain itu **karyawan** (pustakawan, staf, keuangan, kepala sekolah, ...) |
-| Pegawai pindah dari guru ke karyawan (atau sebaliknya) di Master Data | peran SiBoard guru/karyawan ikut berubah. Peran admin, pengelola, dan musyrif tidak pernah ditimpa |
+| Pegawai dengan beberapa peran (`karyawan.roles`) | **musyrif** bila salah satu perannya `musyrif` (mis. guru yang juga membina asrama), lalu **guru** bila salah satunya `guru`, selain itu **karyawan** (pustakawan, staf, kepala sekolah, ...) |
+| Peran pegawai berubah di Master Data (mis. musyrif dicabut, guru jadi staf) | peran SiBoard guru/karyawan/musyrif ikut berubah; bila musyrif dicabut, penugasan gedung binaannya dilepas. **Pengelola & admin** (diberikan admin SiBoard) tidak pernah ditimpa |
 | Orang tua, superadmin, operator | dilewati |
 | Siswa lulus / mutasi / keluar, akun atau karyawan nonaktif, siswa dihapus | `is_active = false`, `status_master` diisi, kamar otomatis ditutup, semua token dicabut |
 | Siswa pindah ke unit lain | `di_luar_cakupan` (nonaktif) |

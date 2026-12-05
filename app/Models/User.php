@@ -6,6 +6,7 @@ use App\Enums\KategoriPresensi;
 use App\Enums\Role;
 use App\Enums\StatusMaster;
 use App\Exceptions\AksiDitolak;
+use App\Services\MasterData\PemetaanPengguna;
 use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -36,6 +37,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $name
  * @property string|null $email Hanya akun lokal
  * @property Role $role
+ * @property Role|null $peran_master Peran turunan Master Data (siswa/guru/karyawan/musyrif); NULL = akun lokal
  * @property KategoriPresensi|null $kategori
  * @property string|null $nomor_induk
  * @property string|null $jenis_kelamin
@@ -50,7 +52,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property CarbonImmutable|null $updated_at
  * @property-read PenghuniKamar|null $penempatanAktif
  */
-// Kolom cermin Master Data (master_*_id, status_master, synced_at) sengaja tidak
+// Kolom cermin Master Data (master_*_id, peran_master, status_master, synced_at) sengaja tidak
 // fillable: hanya diisi sinkronisasi lewat forceFill.
 #[Fillable(['name', 'email', 'password', 'role', 'kategori', 'nomor_induk', 'jenis_kelamin', 'no_hp', 'is_active'])]
 #[Hidden(['password', 'remember_token'])]
@@ -73,6 +75,7 @@ class User extends Authenticatable
             'kategori' => KategoriPresensi::class,
             'is_active' => 'boolean',
             'status_master' => StatusMaster::class,
+            'peran_master' => Role::class,
             'synced_at' => 'datetime',
         ];
     }
@@ -100,9 +103,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Peran yang boleh diberikan admin. Siswa Master Data selalu siswa; pegawai Master Data dan
-     * akun lokal baru tidak boleh berperan siswa (siswa wajib berasal dari Master Data). Akun
-     * siswa lokal lama (sebelum integrasi) tetap boleh berperan siswa.
+     * Peran yang boleh diberikan admin. Siswa Master Data selalu siswa. Pegawai Master Data: peran
+     * dari Master Data (guru/karyawan/musyrif), pengelola, atau admin. Akun lokal baru tidak boleh
+     * berperan siswa (siswa wajib berasal dari Master Data); akun siswa lokal lama tetap boleh.
      *
      * @return list<Role>
      */
@@ -112,7 +115,15 @@ class User extends Authenticatable
             return [Role::Siswa];
         }
 
-        if (! $this->dariMaster() && $this->exists && $this->role === Role::Siswa) {
+        // Pegawai Master Data: peran guru/karyawan/musyrif mengikuti Master Data (terpusat), admin
+        // SiBoard hanya bisa menaikkannya menjadi pengelola/admin atau mengembalikannya.
+        if ($this->dariMaster()) {
+            $master = $this->peran_master ?? (PemetaanPengguna::peranTurunanMaster($this->role) ? $this->role : Role::Karyawan);
+
+            return array_values(array_unique([$master, Role::Pengelola, Role::Admin], SORT_REGULAR));
+        }
+
+        if ($this->exists && $this->role === Role::Siswa) {
             return Role::cases();
         }
 

@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Enums\Role;
 use App\Enums\StatusMaster;
 use App\Models\User;
+use App\Services\MasterData\PemetaanPengguna;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -86,7 +87,8 @@ class UserFactory extends Factory
     public function dariMaster(?int $masterUserId = null): static
     {
         return $this->state(function (array $attributes) use ($masterUserId) {
-            $siswa = ($attributes['role'] ?? null) === Role::Siswa;
+            $role = $attributes['role'] ?? null;
+            $siswa = $role === Role::Siswa;
             $id = $masterUserId ?? fake()->unique()->numberBetween(1000, 999999);
 
             return [
@@ -98,6 +100,8 @@ class UserFactory extends Factory
                 'no_hp' => null,
                 'password' => null,
                 'status_master' => StatusMaster::Aktif,
+                // Peran menurut Master Data (siswa/guru/karyawan/musyrif); pengelola/admin bukan dari sana.
+                'peran_master' => $role instanceof Role && PemetaanPengguna::peranTurunanMaster($role) ? $role : null,
                 'synced_at' => now(),
             ];
         });

@@ -79,14 +79,15 @@ class SinkronisasiPenggunaTest extends TestCase
         $this->sinkron();
 
         $user = User::query()->where('master_user_id', 10)->sole();
-        $user->update(['role' => Role::Musyrif]);
+        $user->update(['role' => Role::Pengelola]);
 
         $this->tiruDaftarMaster([$this->akunPegawaiMaster(10, ['nama' => 'Ustadz Ahmad Fauzi, Lc.'], ['name' => 'Ustadz Ahmad Fauzi, Lc.'])]);
         $riwayat = $this->sinkron();
 
         $user->refresh();
         $this->assertSame('Ustadz Ahmad Fauzi, Lc.', $user->name);
-        $this->assertSame(Role::Musyrif, $user->role);
+        $this->assertSame(Role::Pengelola, $user->role, 'Pengelola adalah hak akses khusus SiBoard.');
+        $this->assertSame(Role::Guru, $user->peran_master);
         $this->assertNull($user->kategori);
         $this->assertSame(1, $riwayat->ringkasan['pengguna']['jumlah']['diperbarui'] ?? null);
     }
@@ -170,7 +171,7 @@ class SinkronisasiPenggunaTest extends TestCase
     public function test_akun_lokal_dengan_email_sama_ditautkan_bukan_diduplikasi(): void
     {
         $lokal = User::factory()->musyrif()->create(['email' => 'pegawai10@putraharapan.sch.id']);
-        $this->tiruDaftarMaster([$this->akunPegawaiMaster(10)]);
+        $this->tiruDaftarMaster([$this->akunPegawaiMaster(10, ['role' => 'guru', 'roles' => ['guru', 'musyrif']])]);
 
         $riwayat = $this->sinkron();
 
@@ -178,7 +179,8 @@ class SinkronisasiPenggunaTest extends TestCase
         $this->assertSame(1, User::query()->count());
         $this->assertSame(10, $lokal->master_user_id);
         $this->assertNull($lokal->password, 'Setelah tertaut, kata sandi mengikuti Master Data.');
-        $this->assertSame(Role::Musyrif, $lokal->role, 'Peran SiBoard dipertahankan.');
+        $this->assertSame(Role::Musyrif, $lokal->role, 'Sejak tertaut, peran mengikuti Master Data (guru + musyrif).');
+        $this->assertSame(Role::Musyrif, $lokal->peran_master);
         $this->assertSame(1, $riwayat->ringkasan['pengguna']['jumlah']['ditautkan'] ?? null);
     }
 
@@ -210,8 +212,8 @@ class SinkronisasiPenggunaTest extends TestCase
         ]);
         $this->sinkron();
 
-        // 12 dijadikan musyrif di SiBoard.
-        User::query()->where('master_user_id', 12)->sole()->update(['role' => Role::Musyrif]);
+        // 12 dijadikan pengelola di SiBoard.
+        User::query()->where('master_user_id', 12)->sole()->update(['role' => Role::Pengelola]);
 
         // Di Master Data ketiganya dipindah dari menu Guru ke menu Karyawan.
         $this->tiruDaftarMaster([
@@ -224,8 +226,40 @@ class SinkronisasiPenggunaTest extends TestCase
         $user = fn (int $id) => User::query()->where('master_user_id', $id)->sole();
         $this->assertSame([Role::Karyawan, null], [$user(10)->role, $user(10)->kategori]);
         $this->assertSame([Role::Karyawan, null], [$user(11)->role, $user(11)->kategori]);
-        $this->assertSame(Role::Musyrif, $user(12)->role, 'Peran khusus SiBoard tidak ditimpa.');
-        $this->assertSame(2, $riwayat->ringkasan['pengguna']['jumlah']['diperbarui'] ?? null);
+        $this->assertSame(Role::Pengelola, $user(12)->role, 'Peran khusus SiBoard tidak ditimpa.');
+        $this->assertSame(Role::Karyawan, $user(12)->peran_master, 'Peran Master Data-nya tetap tercatat.');
+        // Ketiganya berubah: 10 & 11 perannya, 12 peran_master-nya.
+        $this->assertSame(3, $riwayat->ringkasan['pengguna']['jumlah']['diperbarui'] ?? null);
+    }
+
+    public function test_musyrif_ditetapkan_di_master_data(): void
+    {
+        $gedung = $this->gedungAsrama('L');
+        $this->tiruDaftarMaster([
+            // Guru yang juga musyrif di Master Data -> musyrif di SiBoard (didahulukan dari guru).
+            $this->akunPegawaiMaster(10, ['role' => 'guru', 'roles' => ['guru', 'musyrif']]),
+            // Peran utama musyrif.
+            $this->akunPegawaiMaster(11, ['role' => 'musyrif', 'roles' => ['musyrif']]),
+        ]);
+        $this->sinkron();
+
+        $musyrif = User::query()->where('master_user_id', 10)->sole();
+        $this->assertSame(Role::Musyrif, $musyrif->role);
+        $this->assertSame(Role::Musyrif, $musyrif->peran_master);
+        $this->assertSame(Role::Musyrif, User::query()->where('master_user_id', 11)->value('role'));
+        $this->assertNull($musyrif->kategori, 'Musyrif presensi di aplikasi Presensi Pegawai.');
+        $gedung->musyrif()->attach($musyrif);
+
+        // Peran musyrif dicabut di Master Data -> kembali guru dan penugasan gedungnya dilepas.
+        $this->tiruDaftarMaster([
+            $this->akunPegawaiMaster(10, ['role' => 'guru', 'roles' => ['guru']]),
+            $this->akunPegawaiMaster(11, ['role' => 'musyrif', 'roles' => ['musyrif']]),
+        ]);
+        $riwayat = $this->sinkron();
+
+        $this->assertSame(Role::Guru, $musyrif->refresh()->role);
+        $this->assertSame(0, $gedung->musyrif()->count());
+        $this->assertSame(1, $riwayat->ringkasan['pengguna']['jumlah']['penugasan_musyrif_dilepas'] ?? null);
     }
 
     public function test_peran_harus_cocok_dengan_identitas_master_data(): void

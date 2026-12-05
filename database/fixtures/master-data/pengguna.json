@@ -42,7 +42,8 @@
             "email": "ahmad.fauzi@putraharapan.sch.id",
             "role": "guru",
             "roles": [
-                "guru"
+                "guru",
+                "musyrif"
             ],
             "unit_id": 6,
             "unit": {
@@ -61,7 +62,8 @@
                 "jenis_kelamin": "L",
                 "role": "guru",
                 "roles": [
-                    "guru"
+                    "guru",
+                    "musyrif"
                 ],
                 "telepon": "081227450011",
                 "is_aktif": true
@@ -77,7 +79,8 @@
             "email": "siti.aminah@putraharapan.sch.id",
             "role": "guru",
             "roles": [
-                "guru"
+                "guru",
+                "musyrif"
             ],
             "unit_id": 6,
             "unit": {
@@ -96,7 +99,8 @@
                 "jenis_kelamin": "P",
                 "role": "guru",
                 "roles": [
-                    "guru"
+                    "guru",
+                    "musyrif"
                 ],
                 "telepon": "081227450012",
                 "is_aktif": true
@@ -221,9 +225,9 @@
             "name": "Dewi Lestari, S.E.",
             "username": "199108082019032001",
             "email": "dewi.lestari@putraharapan.sch.id",
-            "role": "keuangan",
+            "role": "staf",
             "roles": [
-                "keuangan"
+                "staf"
             ],
             "unit_id": 3,
             "unit": {
@@ -240,9 +244,9 @@
                 "nuptk": null,
                 "nama": "Dewi Lestari, S.E.",
                 "jenis_kelamin": "P",
-                "role": "keuangan",
+                "role": "staf",
                 "roles": [
-                    "keuangan"
+                    "staf"
                 ],
                 "telepon": "081227450016",
                 "is_aktif": false

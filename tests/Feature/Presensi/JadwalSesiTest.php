@@ -149,19 +149,19 @@ class JadwalSesiTest extends TestCase
             ->assertJsonPath('data.1.batas_tepat_waktu', '04:30')
             ->assertJsonPath('data.2.keadaan', 'belum_dibuka');
 
-        $this->actingAs($siswa)->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs($siswa)->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->has('dasbor.presensi.saya', 3)
             ->where('dasbor.presensi.saya.1.keadaan_label', 'Sedang dibuka')
             ->where('dasbor.presensi.semua', null));
 
-        $this->actingAs(User::factory()->admin()->create())->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs(User::factory()->admin()->create())->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('dasbor.presensi.saya', null)
             ->has('dasbor.presensi.semua', 3)
             ->where('dasbor.presensi.semua.0.nama', 'Tahajud')
             ->where('dasbor.presensi.semua.0.keadaan', 'ditutup'));
 
         // Guru tidak punya jadwal presensi di SiBoard.
-        $this->actingAs(User::factory()->guru()->create())->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs(User::factory()->guru()->create())->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('dasbor.presensi.saya', null)
             ->where('dasbor.presensi.semua', null));
     }

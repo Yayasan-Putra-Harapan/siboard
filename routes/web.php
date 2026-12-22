@@ -22,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 | Pembagian peran sama dengan API; menu di sidebar mengikuti `auth.user.can`.
 */
 
+Route::get('/', [AkunController::class, 'beranda'])->name('beranda');
+
 Route::middleware('guest')->group(function () {
     Route::get('login', [AkunController::class, 'halamanLogin'])->name('login');
     Route::post('login', [AkunController::class, 'login'])->middleware('throttle:login')->name('login.store');
@@ -30,7 +32,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'aktif'])->group(function () {
     Route::post('logout', [AkunController::class, 'logout'])->name('logout');
 
-    Route::get('/', [AkunController::class, 'dasbor'])->name('dasbor');
+    Route::get('dasbor', [AkunController::class, 'dasbor'])->name('dasbor');
 
     /* ------------------------------------------------------------------ pengaturan akun sendiri */
     Route::redirect('pengaturan', 'pengaturan/profil');

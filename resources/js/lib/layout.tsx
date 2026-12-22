@@ -59,12 +59,12 @@ function jejak(nama: string): BreadcrumbItem[] {
     return [dasbor, ...pengaturan, ...(peta[nama] ?? [])];
 }
 
-/** Layout bawaan setiap halaman: tamu tanpa layout, Pengaturan/* bertingkat. */
+/** Layout bawaan setiap halaman: tamu & landing tanpa layout, Pengaturan/* bertingkat. */
 export function layoutUntuk(nama: string, page: Page) {
     const auth = page.props.auth as { user: unknown } | undefined;
     const sudahMasuk = Boolean(auth?.user);
 
-    if (nama === 'Auth/Login' || !sudahMasuk) {
+    if (nama === 'Auth/Login' || nama === 'Landing' || !sudahMasuk) {
         return null;
     }
 

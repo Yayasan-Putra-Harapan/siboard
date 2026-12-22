@@ -30,7 +30,7 @@ class HalamanWebTest extends TestCase
         $kelola = ['admin', 'pengelola'];
 
         return [
-            'dasbor' => ['/', 'Dasbor', $semua],
+            'dasbor' => ['/dasbor', 'Dasbor', $semua],
             'profil' => ['/pengaturan/profil', 'Pengaturan/Profil', $semua],
             'kata sandi' => ['/pengaturan/kata-sandi', 'Pengaturan/KataSandi', $semua],
             'tampilan' => ['/pengaturan/tampilan', 'Pengaturan/Tampilan', $semua],
@@ -75,7 +75,7 @@ class HalamanWebTest extends TestCase
     {
         $musyrif = User::factory()->musyrif()->create();
 
-        $this->actingAs($musyrif)->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs($musyrif)->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('auth.user.id', $musyrif->id)
             ->where('auth.user.role', 'musyrif')
             ->where('auth.user.can.petugasAsrama', true)
@@ -98,7 +98,7 @@ class HalamanWebTest extends TestCase
             'rencana_kembali' => now()->addHours(3)->format('Y-m-d H:i'), 'bukti' => UploadedFile::fake()->image('bukti.jpg'),
         ]);
 
-        $this->actingAs($musyrif)->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs($musyrif)->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('dasbor.petugas.izin_menunggu.0.siswa.id', $siswa->id)
             ->missing('dasbor.petugas.izin_menunggu.0.siswa.data'));
 

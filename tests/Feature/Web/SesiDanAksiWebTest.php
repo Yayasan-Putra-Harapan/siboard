@@ -21,6 +21,13 @@ class SesiDanAksiWebTest extends TestCase
 {
     use BuatDataAsrama, RefreshDatabase, TiruMasterData;
 
+    public function test_beranda_menampilkan_landing_page_untuk_tamu(): void
+    {
+        $this->get('/')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Landing')
+            ->where('auth.user', null));
+    }
+
     public function test_tamu_diarahkan_ke_halaman_login(): void
     {
         $this->get('/asrama/izin')->assertRedirect('/login');
@@ -47,7 +54,7 @@ class SesiDanAksiWebTest extends TestCase
         $this->tiruLoginMaster($this->akunSiswaMaster(500, ['nisn' => '0091234501']));
 
         $this->post('/login', ['login' => '0091234501', 'password' => 'rahasia-master'])
-            ->assertRedirect('/');
+            ->assertRedirect('/dasbor');
 
         $siswa = User::query()->where('master_user_id', 500)->sole();
         $this->assertAuthenticatedAs($siswa);
@@ -78,7 +85,7 @@ class SesiDanAksiWebTest extends TestCase
 
     public function test_keluar_mengakhiri_sesi(): void
     {
-        $this->actingAs(User::factory()->create())->post('/logout')->assertRedirect('/login');
+        $this->actingAs(User::factory()->create())->post('/logout')->assertRedirect('/');
 
         $this->assertGuest();
     }
@@ -87,7 +94,7 @@ class SesiDanAksiWebTest extends TestCase
     {
         $user = User::factory()->nonaktif()->create();
 
-        $this->actingAs($user)->get('/')
+        $this->actingAs($user)->get('/dasbor')
             ->assertRedirect('/login')
             ->assertInertiaFlash('toast.jenis', 'error');
 

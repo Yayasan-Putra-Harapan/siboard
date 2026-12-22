@@ -258,7 +258,7 @@ class PresensiTest extends TestCase
             ->where('sesi.0.presensi.gedung', 'Masjid Yayasan')
             ->where('riwayat.ringkasan.hadir', 1));
 
-        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->where('dasbor.presensi.saya.0.status', 'tepat_waktu'));
     }
 

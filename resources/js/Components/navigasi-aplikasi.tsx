@@ -177,12 +177,14 @@ function useGrupMenu(): GrupMenu[] {
 export function MerekAplikasi() {
     return (
         <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-                <BedDouble className="h-5 w-5" />
-            </div>
+            <img
+                src="/asset/logoyayasan.png"
+                alt="Logo Yayasan Putra Harapan"
+                className="h-9 w-9 rounded-lg object-contain"
+            />
             <div className="text-left">
                 <div className="text-sm font-semibold tracking-tight text-foreground">
-                    SiBoard
+                    SIBoard
                 </div>
                 <div className="text-xs text-muted-foreground">
                     Asrama Putra Harapan

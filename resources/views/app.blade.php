@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'SiBoard') }}</title>
+        <title inertia>{{ config('app.name', 'SIBoard') }}</title>
 
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="/asset/logoyayasan.png" type="image/png">
 
         <script>
             // Terapkan mode gelap sebelum React dimuat agar tidak berkedip.

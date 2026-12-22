@@ -289,7 +289,7 @@ class OperasionalPresensiTest extends TestCase
 
     public function test_dasbor_petugas_berisi_presensi_siswa_hari_ini(): void
     {
-        $this->actingAs($this->musyrif)->get('/')->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs($this->musyrif)->get('/dasbor')->assertInertia(fn (AssertableInertia $page) => $page
             ->has('dasbor.petugas.presensi_siswa', 1)
             ->where('dasbor.petugas.presensi_siswa.0.nama', 'Subuh')
             ->where('dasbor.petugas.presensi_siswa.0.total', 1)

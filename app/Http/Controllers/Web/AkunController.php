@@ -23,6 +23,11 @@ class AkunController extends WebController
 {
     public function __construct(private readonly LayananAkun $akun) {}
 
+    public function beranda(): Response
+    {
+        return Inertia::render('Landing');
+    }
+
     public function halamanLogin(): Response
     {
         return Inertia::render('Auth/Login');
@@ -52,7 +57,7 @@ class AkunController extends WebController
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('beranda');
     }
 
     public function dasbor(Request $request, LayananDasbor $dasbor): Response

@@ -18,7 +18,9 @@ detailnya disusun dari `pengguna.json`. Detail pegawai selalu dari `pengguna.jso
 | Akun | Kasus | Hasil sinkronisasi di SiBoard |
 |---|---|---|
 | id 1 (superadmin), id 2 (operator) | Akun backoffice Master Data | dilewati |
-| id 10–16 | Guru & karyawan berbagai unit, dengan `roles` seperti Master Data sejak guru/karyawan dipisah: id 10 & 11 guru + musyrif, id 12 staf + pustakawan, id 13 guru + kepala sekolah, id 14 staf + guru | disalin; peran SiBoard guru bila salah satu perannya guru (id 14 jadi guru); id 15 (karyawan nonaktif) dilewati |
+| id 10–12, 14 | Pegawai unit `BOARDING`, dengan `roles` seperti Master Data: id 10 & 11 guru + musyrif, id 12 staf + pustakawan, id 14 staf + guru | disalin; id 10 & 11 jadi musyrif, id 14 guru (salah satu perannya guru), id 12 karyawan (seeder demo menaikkannya jadi pengelola) |
+| id 13, 16 | Guru unit `SMA` (guru + kepala sekolah) dan `SMP` | dilewati dengan cakupan bawaan `MDM_UNIT_KARYAWAN=BOARDING`; disalin sebagai guru bila cakupan dikosongkan (seperti di `phpunit.xml`) |
+| id 15 | Karyawan unit `SD` yang nonaktif | dilewati |
 | id 100–131 | Siswa unit `BOARDING` | disalin; id 115 (lulus) & id 131 (mutasi) dilewati |
 | id 140 | Siswa sudah dihapus di Master Data (`siswa` = null) | dilewati |
 | id 150–151 | Siswa unit `SMA` | dilewati (di luar cakupan `MDM_UNIT_SISWA`) |
@@ -38,5 +40,6 @@ php artisan master:ekspor-fixture
 
 `master:ekspor-fixture` tidak mengekspor `siswa.json` (data orang tua asli tidak boleh masuk repo).
 
-Seeder demo (`AsramaDemoSeeder`) mencari beberapa akun berdasarkan `users.id` Master Data (musyrif,
-pengelola). Bila fixture diganti hasil ekspor, sesuaikan ID di seeder.
+Seeder demo mencari musyrif dan pengelola berdasarkan `users.id` Master Data (konstanta di
+`database/seeders/Concerns/DataDemo.php`) dan butuh minimal 15 siswa aktif per jenis kelamin di unit
+Boarding (13 ditempatkan + 2 belum punya kamar). Bila fixture diganti hasil ekspor, sesuaikan konstanta itu.

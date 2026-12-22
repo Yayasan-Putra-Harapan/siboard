@@ -30,13 +30,31 @@ composer dev                      # php artisan serve + Vite (hot reload) → ht
 
 Tanpa hot reload: `npm run build` sekali, lalu `php artisan serve`.
 
-Database yang sudah berisi dan hanya butuh tabel baru: `php artisan migrate`. Data presensi contoh bisa
-ditambahkan tanpa menghapus data lain (keduanya aman diulang):
+Database yang sudah berisi dan hanya butuh tabel baru: `php artisan migrate`.
+
+### Data demo
+
+`migrate --seed` (atau `migrate:fresh --seed` untuk mengulang dari nol) menjalankan `AsramaDemoSeeder`.
+Semua data dibuat lewat Service aplikasi, jadi selalu lolos aturan bisnis yang berlaku, dan waktunya
+relatif terhadap saat seed sehingga selalu tampak baru. Di produksi seeder demo ditolak.
+
+| Seeder | Isi |
+|---|---|
+| `AdminSeeder` | admin lokal `admin@siboard.test` (satu-satunya akun lokal) |
+| `MasterDataDemoSeeder` | siswa, pegawai, dan bangunan lewat **sinkronisasi fixture** Master Data (apa pun `MDM_DRIVER`-nya); Hasan Basri dinaikkan menjadi pengelola |
+| `GedungKamarDemoSeeder` | masjid & kantor lokal, area asrama, musyrif binaan, 4 kamar per asrama, penempatan (2 siswa per jenis kelamin sengaja belum punya kamar, 1 siswa pernah pindah kamar) |
+| `SesiPresensiDemoSeeder` | Subuh, Kajian Ahad Pagi, Maghrib, Isya, Apel Malam putra/putri + hari libur (pulang bulanan bulan lalu, libur akhir semester) |
+| `AktivitasAsramaDemoSeeder` | izin di semua status & jenis (foto bukti terlampir), dispensasi massal, kesehatan + izin sakit, pelanggaran + pembinaan, kunjungan, pengumuman (termasuk draf) |
+| `PresensiDemoSeeder` | riwayat presensi sejak awal bulan lalu sampai saat seed (sesi yang sedang dibuka sebagian masih "belum"), 3 koreksi contoh |
+
+Presensi contoh bisa ditambahkan ke database yang sudah berisi tanpa menghapus data lain (keduanya aman diulang):
 
 ```bash
-php artisan db:seed --class=SesiPresensiDemoSeeder   # Subuh, Maghrib, Isya, Apel Malam putra/putri, Masuk & Pulang Kerja
-php artisan db:seed --class=PresensiDemoSeeder       # riwayat presensi sejak awal bulan lalu s.d. kemarin
+php artisan db:seed --class=SesiPresensiDemoSeeder
+php artisan db:seed --class=PresensiDemoSeeder
 ```
+
+Foto bukti izin demo tersimpan di `storage/app/private/izin-bukti` seperti unggahan biasa.
 
 ## Mencoba presensi GPS
 
@@ -69,17 +87,21 @@ Variabel `.env` yang penting:
 | `MDM_*` | Integrasi Master Data, lihat [Integrasi Master Data](#integrasi-master-data). |
 
 Akun demo (kata sandi `password`). Selain admin, semuanya berasal dari fixture Master Data, jadi butuh
-`MDM_DRIVER=fake` di `.env` untuk masuk tanpa server Master Data:
+`MDM_DRIVER=fake` di `.env` untuk masuk tanpa server Master Data (dengan `MDM_DRIVER=http` login
+diperiksa server Master Data, yang tidak mengenal kata sandi fixture):
 
-| Peran | Login (email atau username) |
-|---|---|
-| Admin (akun lokal) | `admin@siboard.test` |
-| Pengelola | `hasan.basri@putraharapan.sch.id` / NUPTK `3456789012345678` |
-| Musyrif putra | `ahmad.fauzi@putraharapan.sch.id` / NIP `198703152015041001` |
-| Musyrif putri | `siti.aminah@putraharapan.sch.id` |
-| Guru | `budi.santoso@putraharapan.sch.id` |
-| Karyawan | `rahmat.hidayat@putraharapan.sch.id` |
-| Siswa | NISN `0091234501` (Muhammad Rizki) |
+| Peran | Login (email atau username) | Yang bisa dicoba |
+|---|---|---|
+| Admin (akun lokal) | `admin@siboard.test` | semua menu, pengguna & sinkronisasi |
+| Pengelola | `hasan.basri@putraharapan.sch.id` / NUPTK `3456789012345678` | semua siswa, dispensasi, rekap, koreksi tanpa batas H+2 |
+| Musyrif putra | `ahmad.fauzi@putraharapan.sch.id` / NIP `198703152015041001` | izin menunggu & terlambat kembali, pelanggaran, kunjungan sore ini |
+| Musyrif putri | `siti.aminah@putraharapan.sch.id` | siswa sakit (izin sakit berjalan), izin disetujui untuk besok |
+| Guru | `rahmat.hidayat@putraharapan.sch.id` | dasbor & pengumuman untuk guru (presensi pegawai ada di aplikasi Presensi Pegawai) |
+| Siswa putra | NISN `0091234501` (Muhammad Rizki) | presensi, riwayat, izin pulang yang sedang diajukan |
+| Siswa putri | NISN `0091234517` (Aisyah Putri) | izin keluar ke klinik yang sudah kembali |
+
+Pegawai di luar unit Boarding (mis. Budi Santoso, guru SMA) tidak tersalin dengan cakupan bawaan
+`MDM_UNIT_KARYAWAN=BOARDING`, jadi tidak bisa login.
 
 ## Pemeriksaan
 
@@ -339,6 +361,7 @@ Satu container/aplikasi PHP (PHP-FPM + Nginx, document root `public/`), mengikut
 | `.env` produksi | `APP_ENV=production`, `APP_DEBUG=false`, DB, `MDM_DRIVER=http`, `MDM_API_BASE_URL`, `MDM_API_TOKEN` |
 | Build aset | `npm ci && npm run build` (saat build image); hasilnya `public/build` |
 | Rilis | `php artisan migrate --force && php artisan optimize` |
+| Admin pertama (sekali) | isi `ADMIN_AWAL_EMAIL` & `ADMIN_AWAL_PASSWORD` di `.env` (aturan kata sandi produksi: ≥ 12 karakter, huruf besar & kecil, angka, simbol, dan belum pernah bocor menurut Have I Been Pwned), lalu `php artisan db:seed --class=AdminSeeder --force`. Akun Master Data tidak pernah berperan admin, jadi akun lokal ini yang memberi peran pengelola/admin. Setelah itu kosongkan `ADMIN_AWAL_PASSWORD` dan ganti kata sandinya dari menu profil |
 | Scheduler | cron `* * * * * php artisan schedule:run` (sinkronisasi Master Data, batch deteksi) |
 
 Aplikasi wajib diakses lewat HTTPS karena presensi memakai `navigator.geolocation`.

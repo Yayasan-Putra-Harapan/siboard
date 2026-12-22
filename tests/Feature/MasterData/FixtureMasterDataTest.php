@@ -11,6 +11,7 @@ use App\Services\MasterData\FakeMasterDataClient;
 use App\Services\MasterData\MasterDataClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -29,23 +30,33 @@ class FixtureMasterDataTest extends TestCase
 
     public function test_seeder_demo_mengisi_data_lewat_sinkronisasi_fixture(): void
     {
+        Storage::fake('local');
+        // Cakupan bawaan produksi: hanya pegawai unit Boarding (phpunit.xml mengosongkannya untuk test lain).
+        config(['master_data.cakupan.unit_karyawan' => ['BOARDING']]);
+
         $this->seed();
 
         $riwayat = RiwayatSinkronisasi::query()->sole();
         $this->assertSame('seeder', $riwayat->pemicu);
         $this->assertSame('fake', $riwayat->sumber);
 
-        // 30 siswa Boarding aktif + 6 pegawai aktif dari fixture, + 1 admin lokal.
+        // 30 siswa Boarding aktif + 4 pegawai Boarding aktif dari fixture, + 1 admin lokal.
         $this->assertSame(30, User::query()->where('role', Role::Siswa)->count());
-        $this->assertSame(36, User::query()->whereNotNull('master_user_id')->count());
+        $this->assertSame(34, User::query()->whereNotNull('master_user_id')->count());
         $this->assertSame(['admin@siboard.test'], User::query()->whereNull('master_user_id')->pluck('email')->all());
 
-        $musyrif = User::query()->where('role', Role::Musyrif)->orderBy('master_user_id')->pluck('master_user_id')->all();
-        $this->assertSame([10, 11], $musyrif); // Ahmad Fauzi, Siti Aminah
+        $peran = fn (Role $role) => User::query()->where('role', $role)->orderBy('master_user_id')->pluck('master_user_id')->all();
+        $this->assertSame([10, 11], $peran(Role::Musyrif)); // Ahmad Fauzi, Siti Aminah: dari roles Master Data
+        $this->assertSame([14], $peran(Role::Guru));         // Rahmat Hidayat (staf + guru)
+        $this->assertSame([12], $peran(Role::Pengelola));    // Hasan Basri, dinaikkan admin SiBoard
+        $this->assertSame(Role::Karyawan, User::query()->where('master_user_id', 12)->value('peran_master'));
+        $this->assertSame([], $peran(Role::Karyawan));
 
         $this->assertSame(8, Gedung::query()->whereNotNull('master_bangunan_id')->count());
         $this->assertSame(['KTR', 'MSJ'], Gedung::query()->whereNull('master_bangunan_id')->orderBy('kode')->pluck('kode')->all());
         $this->assertSame('L', Gedung::query()->where('kode', 'GDG-ASR-PA')->value('peruntukan'));
+        $this->assertTrue((bool) Gedung::query()->where('kode', 'GDG-SMA')->value('area_dari_master'));
+        $this->assertFalse((bool) Gedung::query()->where('kode', 'GDG-ASR-PA')->value('area_dari_master'));
 
         // 2 siswa per jenis kelamin sengaja belum ditempatkan.
         $this->assertSame(26, PenghuniKamar::query()->whereNull('tanggal_keluar')->count());

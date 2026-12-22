@@ -10,10 +10,12 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Produksi: hanya admin lokal pertama (ADMIN_AWAL_* di .env). Data siswa, pegawai, dan gedung
+     * datang dari sinkronisasi Master Data, bukan dari seeder.
+     * Selain produksi: data demo lengkap (AsramaDemoSeeder, termasuk admin demo).
      */
     public function run(): void
     {
-        $this->call(AsramaDemoSeeder::class);
+        $this->call(app()->isProduction() ? AdminSeeder::class : AsramaDemoSeeder::class);
     }
 }

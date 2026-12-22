@@ -192,6 +192,28 @@ trait TiruMasterData
     }
 
     /**
+     * Tiru GET /users/{id} (dipakai login SSO) untuk akun-akun berikut; id lain 404.
+     *
+     * @param  array<string, mixed>  ...$akun
+     */
+    protected function tiruAkunMaster(array ...$akun): void
+    {
+        Http::fake([
+            'mdm.test/api/v1/users/*' => function (Request $r) use ($akun) {
+                $id = (int) basename((string) parse_url($r->url(), PHP_URL_PATH));
+
+                foreach ($akun as $a) {
+                    if ($a['id'] === $id) {
+                        return Http::response(['data' => $a]);
+                    }
+                }
+
+                return Http::response(['message' => 'Data tidak ditemukan.'], 404);
+            },
+        ]);
+    }
+
+    /**
      * @param  list<array<string, mixed>>  $baris
      */
     private function halamanMaster(array $baris, Request $r): PromiseInterface

@@ -19,6 +19,7 @@ use Throwable;
  *                     401 kredensial salah, 403 akun non-aktif
  *   POST auth/logout  (Bearer token pengguna)
  *   GET  users        ?per_page&page -> {data: [UserResource + unit, karyawan, siswa, orang_tua], meta}
+ *   GET  users/{id}   -> {data: UserResource + unit, karyawan, siswa, orang_tua}; 404 = tidak ada (login SSO)
  *   GET  bangunan     ?per_page&page -> {data: [BangunanResource + unit], meta}
  *   GET  siswa/{id}   -> {data: SiswaResource + unit, orang_tua}   (detail, tidak disimpan)
  *   GET  karyawan/{id} -> {data: KaryawanResource + unit}          (detail, tidak disimpan)
@@ -82,6 +83,13 @@ final class HttpMasterDataClient implements MasterDataClient
     public function pengguna(): array
     {
         return array_map(PenggunaMaster::dariApi(...), $this->semuaHalaman('users'));
+    }
+
+    public function akun(int $id): ?PenggunaMaster
+    {
+        $data = $this->satu("users/{$id}");
+
+        return $data === null ? null : PenggunaMaster::dariApi($data);
     }
 
     public function bangunan(): array

@@ -32,7 +32,7 @@ Isi:
 | Tabel data | shadcn data-table (`@tanstack/react-table`) | Rekap, daftar anomali, daftar pengguna |
 | Grafik | shadcn chart (Recharts) | Scatter fitur, tren kehadiran |
 | Peta | `leaflet` + `react-leaflet`, tile OpenStreetMap | Peta presensi & editor poligon gedung |
-| Autentikasi | Sesi Laravel (web) + Sanctum token per perangkat (API) | Kredensial akun Master Data diperiksa ke `/auth/login` Master Data |
+| Autentikasi | Sesi Laravel (web) + Sanctum token per perangkat (API) | Web: portal SSO yayasan (OIDC, sejak 2026-12-22) atau form yang diperiksa ke `/auth/login` Master Data. API: form saja. Detail: README bagian "Login SSO" |
 | Basis data | MySQL 8.4 (Laragon) | DB `siboard`, timezone aplikasi `Asia/Jakarta` |
 | Layanan ML | Python 3.13, FastAPI, scikit-learn, pandas, numpy, joblib | Folder `TA/ml-service/`, terpisah dari Laravel |
 | Penjadwal | Laravel Scheduler | Batch deteksi tiap Senin 00.01 |
@@ -142,7 +142,7 @@ memakai `can` untuk menyembunyikan menu, backend tetap memeriksa setiap request.
 
 | Paket | Hubungan | Keputusan untuk sekarang |
 |---|---|---|
-| A — Core Platform / Master Data (MDM): master data, login, role | Sumber data siswa/guru/pegawai, bangunan & login | **Sudah tersambung.** `users` & `gedung` jadi tabel cermin baca-saja (`master_user_id`, `master_bangunan_id`) yang diisi `php artisan master:sinkron` (terjadwal + tombol). Login akun Master Data diteruskan ke `/auth/login` MDM, SiBoard menerbitkan token Sanctum sendiri. Detail: README `boarding/` bagian "Integrasi Master Data" |
+| A — Core Platform / Master Data (MDM): master data, login, role | Sumber data siswa/guru/pegawai, bangunan & login | **Sudah tersambung.** `users` & `gedung` jadi tabel cermin baca-saja (`master_user_id`, `master_bangunan_id`) yang diisi `php artisan master:sinkron` (terjadwal + tombol). Login akun Master Data diteruskan ke `/auth/login` MDM, SiBoard menerbitkan token Sanctum sendiri. Sejak 2026-12-22 antarmuka web juga bisa masuk lewat portal SSO yayasan (`sub` = `master_user_id`). Detail: README `boarding/` bagian "Integrasi Master Data" & "Login SSO" |
 | K2 — Siboard (Athaya) | Gap no. 3: "presensi boarding" muncul di H dan K2 | Usulan: **H memiliki seluruh data presensi** (termasuk siswa asrama), K2 memiliki operasional asrama lain. K2 membaca presensi lewat service/endpoint. **Konfirmasi ke dosen & Athaya** |
 | G — SDM (Edwy), F — Keuangan (Dimas) | Butuh rekap kehadiran guru/karyawan untuk kinerja & gaji | Sediakan ekspor CSV rekap per periode, endpoint JSON menyusul setelah API gateway siap |
 | M — Parent App (Ariza) | Orang tua melihat kehadiran & izin anak | Endpoint baca-saja menyusul, di luar scope TA |

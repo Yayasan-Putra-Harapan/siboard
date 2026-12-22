@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\MasterData\FakeMasterDataClient;
 use App\Services\MasterData\HttpMasterDataClient;
 use App\Services\MasterData\MasterDataClient;
+use App\Services\Sso\KlienSso;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -51,6 +52,8 @@ class AppServiceProvider extends ServiceProvider
                 namaPerangkat: (string) config('master_data.nama_perangkat'),
             );
         });
+
+        $this->app->bind(KlienSso::class, fn (): KlienSso => KlienSso::dariConfig((array) config('sso')));
     }
 
     /**

@@ -9,15 +9,18 @@ use App\Services\Akun\LayananAkun;
 use App\Services\LayananDasbor;
 use App\Services\MasterData\MasterDataTidakTersedia;
 use App\Services\MasterData\ProfilMasterPengguna;
+use App\Services\Sso\KlienSso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 /**
- * Login/logout (sesi), dasbor, dan pengaturan akun sendiri.
+ * Beranda (landing), login/logout (sesi), dasbor, dan pengaturan akun sendiri. Login lewat SSO: SsoController.
  */
 class AkunController extends WebController
 {
@@ -28,9 +31,9 @@ class AkunController extends WebController
         return Inertia::render('Landing');
     }
 
-    public function halamanLogin(): Response
+    public function halamanLogin(KlienSso $sso): Response
     {
-        return Inertia::render('Auth/Login');
+        return Inertia::render('Auth/Login', ['sso' => $sso->aktif()]);
     }
 
     public function login(LoginRequest $request): RedirectResponse
@@ -51,11 +54,25 @@ class AkunController extends WebController
         return redirect()->intended(route('dasbor'));
     }
 
-    public function logout(Request $request): RedirectResponse
+    /**
+     * Pengguna yang masuk lewat SSO juga dikeluarkan dari portal SSO. Tanpa itu, di HP yang dipakai
+     * bergantian, tombol "Masuk dengan Akun Yayasan" berikutnya langsung masuk sebagai pengguna sebelumnya.
+     */
+    public function logout(Request $request, KlienSso $sso): SymfonyResponse
     {
+        $lewatSso = $request->session()->get(SsoController::SESI_MASUK_SSO) === true
+            || $request->cookie(SsoController::KUKI_MASUK_SSO) === '1';
+        Cookie::queue(Cookie::forget(SsoController::KUKI_MASUK_SSO));
+
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        if ($lewatSso && $sso->aktif()) {
+            // Alamat di luar aplikasi: Inertia::location membuat browser berpindah halaman penuh.
+            // Portal SSO lalu mengembalikan ke /auth/callback?state=keluar, diteruskan ke beranda.
+            return Inertia::location($sso->alamatKeluar());
+        }
 
         return redirect()->route('beranda');
     }

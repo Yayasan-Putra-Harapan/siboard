@@ -54,6 +54,13 @@ final class FakeMasterDataClient implements MasterDataClient
         return array_map(PenggunaMaster::dariApi(...), $this->baca('pengguna.json'));
     }
 
+    public function akun(int $id): ?PenggunaMaster
+    {
+        $akun = $this->cariAkun(fn (array $u) => ($u['id'] ?? null) === $id);
+
+        return $akun === null ? null : PenggunaMaster::dariApi($akun);
+    }
+
     public function bangunan(): array
     {
         return array_map(BangunanMaster::dariApi(...), $this->baca('bangunan.json'));
@@ -67,14 +74,14 @@ final class FakeMasterDataClient implements MasterDataClient
             return ProfilMaster::dariSiswa($detail);
         }
 
-        $akun = $this->akun(fn (array $u) => ($u['siswa_id'] ?? null) === $id && is_array($u['siswa'] ?? null));
+        $akun = $this->cariAkun(fn (array $u) => ($u['siswa_id'] ?? null) === $id && is_array($u['siswa'] ?? null));
 
         return $akun === null ? null : ProfilMaster::dariSiswa(['unit' => $akun['unit'] ?? null] + $akun['siswa']);
     }
 
     public function karyawan(int $id): ?ProfilMaster
     {
-        $akun = $this->akun(fn (array $u) => ($u['karyawan_id'] ?? null) === $id && is_array($u['karyawan'] ?? null));
+        $akun = $this->cariAkun(fn (array $u) => ($u['karyawan_id'] ?? null) === $id && is_array($u['karyawan'] ?? null));
 
         return $akun === null ? null : ProfilMaster::dariKaryawan(
             ['unit' => $akun['unit'] ?? null, 'email' => $akun['email'] ?? null] + $akun['karyawan'],
@@ -85,7 +92,7 @@ final class FakeMasterDataClient implements MasterDataClient
      * @param  callable(array<mixed>): bool  $cocok
      * @return array<mixed>|null
      */
-    private function akun(callable $cocok): ?array
+    private function cariAkun(callable $cocok): ?array
     {
         foreach ($this->baca('pengguna.json') as $u) {
             if ($cocok($u)) {

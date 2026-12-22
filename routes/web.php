@@ -10,6 +10,7 @@ use App\Http\Controllers\Web\PelanggaranController;
 use App\Http\Controllers\Web\PenggunaController;
 use App\Http\Controllers\Web\PresensiController;
 use App\Http\Controllers\Web\SesiPresensiController;
+use App\Http\Controllers\Web\SsoController;
 use App\Services\Asrama\AlurIzin;
 use App\Services\Asrama\LayananKunjungan;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,10 @@ Route::get('/', [AkunController::class, 'beranda'])->name('beranda');
 Route::middleware('guest')->group(function () {
     Route::get('login', [AkunController::class, 'halamanLogin'])->name('login');
     Route::post('login', [AkunController::class, 'login'])->middleware('throttle:login')->name('login.store');
+
+    // Login lewat portal SSO yayasan (config/sso.php). /auth/callback = redirect URI terdaftar di SSO.
+    Route::get('auth/sso', [SsoController::class, 'masuk'])->name('sso.masuk');
+    Route::get('auth/callback', [SsoController::class, 'callback'])->name('sso.callback');
 });
 
 Route::middleware(['auth', 'aktif'])->group(function () {

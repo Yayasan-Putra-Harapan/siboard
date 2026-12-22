@@ -311,6 +311,8 @@ ke format `gedung.poligon` (`[[lat, lng], …]` tanpa titik penutup); `latitude`
 2. Selain itu: kredensial diteruskan ke `POST /auth/login` Master Data. Bila diterima, akun langsung
    disalin/diperbarui (tidak perlu menunggu sinkronisasi), token Master Data **langsung dicabut**, lalu
    SiBoard membuat sesinya sendiri (antarmuka web) atau token Sanctum (REST API). Kata sandi tidak pernah disimpan di SiBoard.
+3. Lewat portal SSO (antarmuka web saja): lihat [Login SSO](#login-sso). Jalur 2 dan 3 sama-sama berakhir di
+   `LayananAkun::masuk()`, jadi cakupan, status, dan peran diperiksa dengan cara yang sama.
 
 Akun Master Data tidak bisa mengganti kata sandi dari SiBoard (Master Data belum punya API-nya).
 
@@ -351,6 +353,44 @@ sinkronisasi yang sama.
 5. ~~Area bangunan sebagai poligon.~~ Selesai 2026-12-04 (`bangunan.area` GeoJSON Polygon), sudah
    disinkronkan ke `gedung.poligon`.
 
+## Login SSO
+
+Tombol **Masuk dengan Akun Yayasan** memakai portal SSO yayasan (`https://sso.putraharapan.my.id`, repo
+`Yayasan-Putra-Harapan/sso`, OpenID Connect). Portal memeriksa kata sandi ke Master Data, jadi SiBoard tidak pernah
+menerima kata sandi. Form kata sandi tetap ada untuk akun lokal dan sebagai cadangan bila portal SSO bermasalah.
+Tombolnya baru muncul bila `SSO_CLIENT_ID` dan `SSO_CLIENT_SECRET` terisi.
+
+1. `GET /auth/sso`: state, nonce, dan PKCE verifier disimpan di sesi, lalu browser diarahkan ke `/oauth/authorize`.
+2. Portal kembali ke `GET /auth/callback?code&state`. State dicocokkan, code ditukar di `/oauth/token` (server-ke-server,
+   client secret + `code_verifier`), lalu id_token diverifikasi: tanda tangan RS256 dengan JWKS portal, `iss`, `aud`,
+   `exp`, dan `nonce`.
+3. `sub` id_token = `users.id` Master Data. Akunnya ditarik dari `GET /users/{id}` (token `MDM_API_TOKEN`) dan disalin
+   ke cermin lewat `LayananAkun::masuk()`, sama dengan login form. Bila Master Data mati, akun yang sudah ada di cermin
+   tetap boleh masuk karena identitasnya sudah dijamin SSO.
+4. Logout akun yang masuk lewat SSO juga mengakhiri sesi portal (`/oauth/logout`); portal lalu kembali ke
+   `/auth/callback?state=keluar` → beranda dengan toast, sama seperti logout biasa. Tanpa ini, di HP yang dipakai
+   bergantian, tombol SSO berikutnya langsung masuk sebagai pengguna sebelumnya. Penanda "masuk lewat SSO" disimpan di
+   sesi, dan juga di kuki `masuk_lewat_sso` bila "Ingat saya" dicentang, karena sesi yang dipulihkan kuki "Ingat saya"
+   adalah sesi baru tanpa penanda tadi.
+
+REST API (`POST /api/v1/auth/login`, aplikasi mobile) tetap memakai kata sandi.
+
+**Mendaftarkan SiBoard di portal (sekali, oleh admin SSO):** SiBoard sudah ada di `config/sso.php` repo SSO
+(`php artisan sso:clients` membuat client-nya), atau tambahkan lewat Panel Admin SSO > Aplikasi dengan URL
+`https://boarding.putraharapan.my.id`. Redirect URI = URL + `/auth/callback`. Lalu **Rotasi Secret** dan salin Client ID
+& Secret ke `.env` SiBoard, kemudian `php artisan optimize`.
+
+| Variabel | Fungsi |
+|---|---|
+| `SSO_BASE_URL` | Alamat portal sekaligus issuer, harus sama persis dengan klaim `iss` |
+| `SSO_INTERNAL_URL` | Alamat server-ke-server untuk token & JWKS (mis. `http://app_sso` di jaringan Docker); kosong = `SSO_BASE_URL` |
+| `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET` | Dari Panel Admin SSO; kosong = tombol SSO disembunyikan |
+| `SSO_REDIRECT_URI` | Kosong = `APP_URL` + `/auth/callback` |
+
+Catatan kontrak portal: id_token tidak membawa header `kid` (dipakai satu-satunya kunci di JWKS) dan `exp`/`iat`
+berupa pecahan berisi mikrodetik. Keduanya sudah ditangani `KlienSso`. JWKS diambil ulang sekali bila kunci portal
+dirotasi, dan hanya JWKS yang bisa dibaca yang disimpan di cache.
+
 ## Deploy
 
 Satu container/aplikasi PHP (PHP-FPM + Nginx, document root `public/`), mengikuti panduan
@@ -358,7 +398,7 @@ Satu container/aplikasi PHP (PHP-FPM + Nginx, document root `public/`), mengikut
 
 | Langkah | Catatan |
 |---|---|
-| `.env` produksi | `APP_ENV=production`, `APP_DEBUG=false`, DB, `MDM_DRIVER=http`, `MDM_API_BASE_URL`, `MDM_API_TOKEN` |
+| `.env` produksi | `APP_ENV=production`, `APP_DEBUG=false`, DB, `MDM_DRIVER=http`, `MDM_API_BASE_URL`, `MDM_API_TOKEN`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET` |
 | Build aset | `npm ci && npm run build` (saat build image); hasilnya `public/build` |
 | Rilis | `php artisan migrate --force && php artisan optimize` |
 | Admin pertama (sekali) | isi `ADMIN_AWAL_EMAIL` & `ADMIN_AWAL_PASSWORD` di `.env` (aturan kata sandi produksi: ≥ 12 karakter, huruf besar & kecil, angka, simbol, dan belum pernah bocor menurut Have I Been Pwned), lalu `php artisan db:seed --class=AdminSeeder --force`. Akun Master Data tidak pernah berperan admin, jadi akun lokal ini yang memberi peran pengelola/admin. Setelah itu kosongkan `ADMIN_AWAL_PASSWORD` dan ganti kata sandinya dari menu profil |
@@ -381,6 +421,7 @@ Rencana lengkap: [docs/PLAN-IMPLEMENTASI.md](docs/PLAN-IMPLEMENTASI.md). Layanan
 | Hasil aksi & galat | `app/Support/Hasil.php` (pesan + data), `app/Exceptions/AksiDitolak.php` (409/403 → JSON atau toast/halaman Galat) |
 | Peran & hak akses | `app/Enums/Role.php`, middleware `EnsureRole`, Gate di `AppServiceProvider`, `User::siswaTerlihat()`, `User::pastikanBolehMelihatSiswa()` |
 | Login, sesi & token | `Services/Akun/LayananAkun`, `Web/AkunController` (sesi), `Api/V1/AuthApiController` (token), `EnsureUserIsActive` |
+| Login SSO | `config/sso.php`, `Services/Sso/KlienSso` (OIDC: authorize, token, verifikasi id_token, logout), `Web/SsoController`, halaman `Auth/Login.tsx`, tiruan portal `tests/Concerns/TiruSso.php` |
 | Props bersama Inertia | `app/Http/Middleware/HandleInertiaRequests.php` |
 | Bentuk JSON & props | `app/Http/Resources/*` (format waktu di `Concerns/FormatWaktu`) |
 | Gedung & poligon | `Services/Master/LayananGedung`, `app/Support/Poligon.php`, halaman `Master/Gedung/Area.tsx` |

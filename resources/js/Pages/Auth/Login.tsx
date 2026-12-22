@@ -1,27 +1,41 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
     CalendarCheck2,
+    CircleAlert,
     DoorOpen,
     Loader2,
+    LogIn,
     MapPinCheckInside,
     ShieldCheck,
 } from 'lucide-react';
 import PasswordInput from '@/Components/password-input';
+import { Alert, AlertDescription } from '@/Components/ui/alert';
 import { Button } from '@/Components/ui/button';
 import { Checkbox } from '@/Components/ui/checkbox';
 import { Input } from '@/Components/ui/input';
 import { Label } from '@/Components/ui/label';
 import AuthLayout from '@/Layouts/auth-layout';
 import { endpoint } from '@/lib/endpoint';
+import { ke } from '@/lib/rute';
 import { cn } from '@/lib/utils';
 
+interface Props {
+    /** Portal SSO yayasan sudah dikonfigurasi (config/sso.php). */
+    sso: boolean;
+}
+
 /**
- * Akun lokal diperiksa di SIBoard; akun lain (siswa, guru, karyawan) diperiksa ke Master Data.
- * Setelah berhasil, server mengarahkan ke halaman yang tadi diminta (atau dasbor).
+ * Dua cara masuk:
+ *  - "Masuk dengan Akun Yayasan" (SSO): halaman penuh ke portal SSO, kembali ke /auth/callback.
+ *    Kegagalannya dikirim server sebagai `errors.sso`.
+ *  - Form kata sandi: akun lokal diperiksa di SIBoard; akun lain (siswa, guru, karyawan) ke Master Data.
+ * "Ingat saya" berlaku untuk keduanya. Setelah berhasil, server mengarahkan ke halaman yang tadi
+ * diminta (atau dasbor).
  */
-export default function Login() {
+export default function Login({ sso }: Props) {
     const form = useForm({ login: '', password: '', ingat: false });
+    const galatSso = usePage().props.errors?.sso;
 
     const kirim = (e: React.FormEvent) => {
         e.preventDefault();
@@ -30,7 +44,12 @@ export default function Login() {
         });
     };
 
+    const alamatSso = ke('sso.masuk') + (form.data.ingat ? '?ingat=1' : '');
     const galat = 'border-destructive focus-visible:ring-destructive';
+    const tombolUtama =
+        'h-11 w-full cursor-pointer rounded-xl bg-[#14274E] text-sm font-semibold text-white shadow-md shadow-[#14274E]/15 transition-all hover:-translate-y-0.5 hover:bg-[#25539E] dark:bg-[#25539E] dark:shadow-none dark:hover:bg-[#2E62B4]';
+    const tombolKedua =
+        'h-11 w-full cursor-pointer rounded-xl border-[#DCE7F7] bg-white text-sm font-semibold text-[#14274E] transition-all hover:-translate-y-0.5 hover:bg-[#EEF4FC] dark:border-white/15 dark:bg-[#101F3A] dark:text-sky-100 dark:hover:bg-[#173468]';
 
     return (
         <AuthLayout>
@@ -59,7 +78,7 @@ export default function Login() {
                             <img
                                 src="/asset/logoyayasan.png"
                                 alt="Logo Yayasan Putra Harapan"
-                                className="h-10 w-10 rounded-xl bg-white/95 p-1 object-contain shadow-sm"
+                                className="h-10 w-10 rounded-xl bg-white/95 object-contain p-1 shadow-sm"
                             />
                             <div>
                                 <div className="flex items-center gap-2">
@@ -124,11 +143,44 @@ export default function Login() {
                             Masuk ke Akun
                         </h2>
                         <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            Gunakan akun Master Data yayasan: email, NISN
-                            (siswa), atau NIP/NUPTK (guru &amp; karyawan).
+                            {sso
+                                ? 'Gunakan akun yayasan, satu akun untuk semua aplikasi Putra Harapan.'
+                                : 'Gunakan akun Master Data yayasan: email, NISN (siswa), atau NIP/NUPTK (guru & karyawan).'}
                         </p>
 
                         <form onSubmit={kirim} className="mt-7 space-y-5">
+                            {galatSso && (
+                                <Alert
+                                    variant="destructive"
+                                    className="rounded-xl"
+                                >
+                                    <CircleAlert />
+                                    <AlertDescription className="text-destructive">
+                                        {galatSso}
+                                    </AlertDescription>
+                                </Alert>
+                            )}
+
+                            {sso && (
+                                <>
+                                    {/* Bukan <Link>: portal SSO di domain lain, harus pindah halaman penuh. */}
+                                    <Button asChild className={tombolUtama}>
+                                        <a href={alamatSso}>
+                                            <LogIn className="size-4" />
+                                            <span>
+                                                Masuk dengan Akun Yayasan
+                                            </span>
+                                        </a>
+                                    </Button>
+
+                                    <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                        <span className="h-px flex-1 bg-[#DCE7F7] dark:bg-white/10" />
+                                        atau dengan kata sandi
+                                        <span className="h-px flex-1 bg-[#DCE7F7] dark:bg-white/10" />
+                                    </div>
+                                </>
+                            )}
+
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="login"
@@ -206,8 +258,9 @@ export default function Login() {
 
                             <Button
                                 type="submit"
+                                variant={sso ? 'outline' : 'default'}
                                 disabled={form.processing}
-                                className="h-11 w-full cursor-pointer rounded-xl bg-[#14274E] text-sm font-semibold text-white shadow-md shadow-[#14274E]/15 transition-all hover:-translate-y-0.5 hover:bg-[#25539E] dark:bg-[#25539E] dark:shadow-none dark:hover:bg-[#2E62B4]"
+                                className={sso ? tombolKedua : tombolUtama}
                             >
                                 {form.processing ? (
                                     <>
@@ -216,7 +269,11 @@ export default function Login() {
                                     </>
                                 ) : (
                                     <>
-                                        <span>Masuk Sekarang</span>
+                                        <span>
+                                            {sso
+                                                ? 'Masuk dengan Kata Sandi'
+                                                : 'Masuk Sekarang'}
+                                        </span>
                                         <ArrowRight className="size-4" />
                                     </>
                                 )}

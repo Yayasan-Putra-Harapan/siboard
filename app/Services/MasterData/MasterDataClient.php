@@ -37,6 +37,14 @@ interface MasterDataClient
     public function pengguna(): array;
 
     /**
+     * Satu akun (GET /users/{id}, relasi sama dengan respons login). Dipakai login lewat SSO: id_token
+     * hanya membawa users.id Master Data, sisanya diambil dari sini. Null bila akun tidak ada (404).
+     *
+     * @throws MasterDataTidakTersedia
+     */
+    public function akun(int $id): ?PenggunaMaster;
+
+    /**
      * Semua bangunan di Master Data (seluruh halaman GET /bangunan).
      *
      * @return list<BangunanMaster>

@@ -105,10 +105,7 @@ export default function Landing() {
         updateAppearance(resolvedAppearance === 'dark' ? 'light' : 'dark');
     };
 
-    const scrollKe = (
-        e: React.MouseEvent<HTMLAnchorElement>,
-        id: string,
-    ) => {
+    const scrollKe = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
         e.preventDefault();
         setMenuTerbuka(false);
         const target = document.getElementById(id);
@@ -281,8 +278,8 @@ export default function Landing() {
                         SIBoard adalah portal terpadu asrama Yayasan Putra
                         Harapan yang memudahkan siswa untuk melakukan presensi,
                         mengajukan izin, dan melihat jadwal kegiatan, sekaligus
-                        mendukung pengelolaan kamar serta pembinaan asrama secara
-                        rapi.
+                        mendukung pengelolaan kamar serta pembinaan asrama
+                        secara rapi.
                     </p>
 
                     <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
@@ -291,9 +288,7 @@ export default function Landing() {
                             className="inline-flex items-center gap-2 rounded-full bg-[#14274E] px-6.5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#14274E]/15 transition-all hover:-translate-y-0.5 hover:bg-[#25539E] focus-visible:ring-2 focus-visible:ring-[#25539E] focus-visible:outline-none dark:bg-[#25539E] dark:shadow-none dark:hover:bg-[#2E62B4]"
                         >
                             <span>
-                                {user
-                                    ? 'Buka Dasbor'
-                                    : 'Mulai Akses Layanan'}
+                                {user ? 'Buka Dasbor' : 'Mulai Akses Layanan'}
                             </span>
                             <ArrowRight className="size-4" />
                         </Link>

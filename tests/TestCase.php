@@ -15,6 +15,9 @@ abstract class TestCase extends BaseTestCase
 
         // Test tidak boleh memanggil Master Data (atau layanan lain) sungguhan; semua lewat Http::fake().
         Http::preventStrayRequests();
+
+        // Halaman dirender tanpa public/build (CI backend tidak menjalankan npm run build).
+        $this->withoutVite();
     }
 
     /** Autentikasi sebagai pengguna untuk request API berikutnya (token Sanctum tiruan). */

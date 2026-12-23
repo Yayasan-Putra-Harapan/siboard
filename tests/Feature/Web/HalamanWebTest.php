@@ -71,6 +71,14 @@ class HalamanWebTest extends TestCase
         }
     }
 
+    public function test_folder_halaman_inertia_ditulis_persis_seperti_di_disk(): void
+    {
+        // Di Windows huruf besar/kecil tidak dibedakan, jadi salah tulis baru ketahuan di Linux (CI, server).
+        foreach ((array) config('inertia.pages.paths') as $folder) {
+            $this->assertContains(basename($folder), scandir(dirname($folder)) ?: [], "Folder halaman {$folder} tidak ada (periksa huruf besar/kecil).");
+        }
+    }
+
     public function test_props_bersama_berisi_akun_dan_referensi(): void
     {
         $musyrif = User::factory()->musyrif()->create();
